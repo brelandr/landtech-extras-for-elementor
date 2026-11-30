@@ -13,6 +13,13 @@ vendor/
 .env
 .env.*
 *.local
+.npmrc
+.nvmrc
+.node-version
+
+# Local wp-env overrides. Never package or commit.
+.wp-env.override.json
+.wp-env/
 
 # Archives (use create-plugin-zip.sh for distribution)
 *.zip
