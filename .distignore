@@ -55,7 +55,39 @@ modules/*.md
 
 # Secret / credential files
 .lmfwc-credentials.local
+.landtech-shared-secret.local
 lmfwc-credentials.local.example
+.env
+.env.*
+*.local
+.npmrc
+.nvmrc
+.node-version
+auth.json
+
+# Local wp-env and other files Plugin Check flags
+.wp-env.json
+.wp-env.override.json
+.wp-env
+*.log
+*.map
+*.sql
+*.bak
+*.orig
+*.swp
+*.swo
+.editorconfig
+phpstan.neon
+phpstan.neon.dist
+.phpcs.cache
+coverage
+.cache
+.phpunit.cache
+playwright-report
+test-results
+Dockerfile
+docker-compose.yml
+docker-compose.yaml
 
 # WP Plugin Check dev tool (local only — never submit to WP.org)
 .plugin-check/

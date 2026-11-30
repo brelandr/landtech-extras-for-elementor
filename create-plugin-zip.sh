@@ -6,18 +6,16 @@
 #
 # LandTech Extras for Elementor — bootstrap file: landtech-extras.php (not committed copies under scripts/).
 #
-# Optional LMFWC bake (private/premium distribution zips only): if you maintain a separate premium build,
-# set LANDTECH_EXTRAS_PREMIUM_BUILD_CONSUMER_KEY / _SECRET or use .lmfwc-credentials.local and
-# scripts/inject-lmfwc-credentials-for-zip.php. WordPress.org releases must not ship custom licensing
-# or update clients in this tree.
+# WordPress.org package only. This script does not bake license credentials.
+# Premium zips are built by LandTech-Extras-For-Elementor-Premium/create-plugin-zip.sh.
 #
 # Usage:
-#   ./create-plugin-zip.sh                # writes DIST/landtech-extras-<version>.zip (inner folder = plugin slug, no version)
+#   ./create-plugin-zip.sh                # writes DIST/landtech-extras-for-elementor-<version>.zip
 #   ./create-plugin-zip.sh -o ~/out.zip
 #
 # Optional:
-#   LANDTECH_EXTRAS_ZIP_FILE_BASENAME  Override zip filename stem (default: landtech-extras → landtech-extras-2.x.x.zip)
-#   LANDTECH_EXTRAS_ZIP_INNER_FOLDER   Override folder name inside the zip (default: repo directory basename; never versioned)
+#   LANDTECH_EXTRAS_ZIP_FILE_BASENAME  Override zip filename stem (default: landtech-extras-for-elementor)
+#   LANDTECH_EXTRAS_ZIP_INNER_FOLDER   Override folder name inside the zip (default: landtech-extras-for-elementor)
 #   LANDTECH_EXTRAS_ZIP_OUT_DIR          Override output directory (default: ./DIST)
 #
 # CSS note: WordPress loads assets/css/frontend.min.css (and frontend-rtl.min.css) unless
@@ -34,13 +32,13 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-_REPO_BASENAME="$(basename "$SCRIPT_DIR")"
-PLUGIN_SLUG="${LANDTECH_EXTRAS_ZIP_INNER_FOLDER:-$_REPO_BASENAME}"
-ZIP_FILE_BASE="${LANDTECH_EXTRAS_ZIP_FILE_BASENAME:-landtech-extras}"
+# Pinned. macOS pwd keeps whatever casing was used to cd in, and a derived basename
+# has shipped the plugin under more than one folder name.
+PLUGIN_SLUG="${LANDTECH_EXTRAS_ZIP_INNER_FOLDER:-landtech-extras-for-elementor}"
+ZIP_FILE_BASE="${LANDTECH_EXTRAS_ZIP_FILE_BASENAME:-landtech-extras-for-elementor}"
 DIST_DIR="${LANDTECH_EXTRAS_ZIP_OUT_DIR:-${SCRIPT_DIR}/DIST}"
 TEMP_DIR="${SCRIPT_DIR}/.zip-pack-$$"
 TEMP_PLUGIN="${TEMP_DIR}/${PLUGIN_SLUG}"
-INJECT_SCRIPT="${SCRIPT_DIR}/scripts/inject-lmfwc-credentials-for-zip.php"
 
 read_version() {
 	local main_file="${SCRIPT_DIR}/landtech-extras.php"
@@ -204,8 +202,12 @@ verify_zip_forbidden_paths() {
 		"/${zip_prefix}/.github/"
 		"/${zip_prefix}/DIST/"
 		"${zip_prefix}/assets/blueprints/.htaccess"
+		"${zip_prefix}/.wp-env.override.json"
+		"${zip_prefix}/.wp-env/"
+		"${zip_prefix}/.env"
+		"${zip_prefix}/.npmrc"
 	)
-	local listing pattern hit
+	local listing pattern hit entry base
 	listing="$(unzip -Z1 "${z}" 2>/dev/null || true)"
 	for pattern in "${forbidden_patterns[@]}"; do
 		hit="$(grep -F "${pattern}" <<< "${listing}" | head -n 3 || true)"
@@ -215,6 +217,64 @@ verify_zip_forbidden_paths() {
 			exit 1
 		fi
 	done
+	while IFS= read -r entry; do
+		[[ -z "${entry}" ]] && continue
+		base="${entry##*/}"
+		case "${base}" in
+			.wp-env.json | .wp-env.override.json | .env | .npmrc | .nvmrc | .node-version | auth.json | .editorconfig | .DS_Store | Thumbs.db | .phpcs.cache | phpstan.neon | phpstan.neon.dist | Dockerfile | docker-compose.yml | docker-compose.yaml)
+				echo "Error: distribution zip must not contain ${entry}" >&2
+				exit 1
+				;;
+		esac
+		case "${entry}" in
+			*/.wp-env | */.wp-env/* | */.env.* | *.env.* | *.local | *.md | *.map | *.log | *.sql | *.bak | *.orig | *.swp | *.swo)
+				echo "Error: distribution zip must not contain dev-only file ${entry}" >&2
+				exit 1
+				;;
+		esac
+	done <<< "${listing}"
+}
+
+# Local-only and developer files. WordPress.org Plugin Check flags these, and
+# several can hold machine paths or secrets.
+prune_non_distribution_files() {
+	local root="${1:?}"
+	find "${root}" \
+		\( \
+			-name '.wp-env' -o \
+			-name '.wp-env.json' -o \
+			-name '.wp-env.override.json' -o \
+			-name '.env' -o \
+			-name '.npmrc' -o \
+			-name '.nvmrc' -o \
+			-name '.node-version' -o \
+			-name 'auth.json' -o \
+			-name '.editorconfig' -o \
+			-name '.DS_Store' -o \
+			-name 'Thumbs.db' -o \
+			-name '.phpcs.cache' -o \
+			-name 'phpstan.neon' -o \
+			-name 'phpstan.neon.dist' -o \
+			-name 'Dockerfile' -o \
+			-name 'docker-compose.yml' -o \
+			-name 'docker-compose.yaml' -o \
+			-name 'coverage' -o \
+			-name '.cache' -o \
+			-name '.phpunit.cache' -o \
+			-name 'playwright-report' -o \
+			-name 'test-results' -o \
+			-name '*.md' -o \
+			-name '*.map' -o \
+			-name '*.log' -o \
+			-name '*.sql' -o \
+			-name '*.bak' -o \
+			-name '*.orig' -o \
+			-name '*.swp' -o \
+			-name '*.swo' -o \
+			-name '*~' -o \
+			-name '*.local' -o \
+			-name '.env.*' \
+		\) -prune -exec rm -rf {} +
 }
 
 verify_zip_readme_txt() {
@@ -240,7 +300,7 @@ while [[ "${1:-}" == -* ]]; do
 			;;
 		-h | --help)
 			echo "Usage: $0 [-o|--output PATH]"
-			echo "Default output: DIST/<basename>-<version>.zip (version from plugin header; inner folder is plugin slug only)."
+			echo "Default output: DIST/landtech-extras-for-elementor-<version>.zip (version from landtech-extras.php)."
 			echo "Env: LANDTECH_EXTRAS_ZIP_FILE_BASENAME, LANDTECH_EXTRAS_ZIP_INNER_FOLDER, LANDTECH_EXTRAS_ZIP_OUT_DIR,"
 			echo "    LANDTECH_EXTRAS_ZIP_FAIL_ON_STALE_MIN=1 (optional), LANDTECH_EXTRAS_ZIP_ALLOW_STALE_MIN=1"
 			exit 0
@@ -289,6 +349,38 @@ rsync -a \
 	--exclude='.idea/' \
 	--exclude='.vscode/' \
 	--exclude='.wp-env.json' \
+	--exclude='.wp-env.override.json' \
+	--exclude='.wp-env/' \
+	--exclude='.env' \
+	--exclude='.env.*' \
+	--exclude='*.local' \
+	--exclude='.npmrc' \
+	--exclude='.nvmrc' \
+	--exclude='.node-version' \
+	--exclude='auth.json' \
+	--exclude='*.log' \
+	--exclude='*.map' \
+	--exclude='*.sql' \
+	--exclude='*.bak' \
+	--exclude='*.orig' \
+	--exclude='*.swp' \
+	--exclude='*.swo' \
+	--exclude='*~' \
+	--exclude='*.md' \
+	--exclude='.DS_Store' \
+	--exclude='Thumbs.db' \
+	--exclude='.editorconfig' \
+	--exclude='phpstan.neon' \
+	--exclude='phpstan.neon.dist' \
+	--exclude='.phpcs.cache' \
+	--exclude='coverage/' \
+	--exclude='.cache/' \
+	--exclude='.phpunit.cache/' \
+	--exclude='playwright-report/' \
+	--exclude='test-results/' \
+	--exclude='Dockerfile' \
+	--exclude='docker-compose.yml' \
+	--exclude='docker-compose.yaml' \
 	--exclude='.plugin-check/' \
 	--exclude='.distignore' \
 	--exclude='.release' \
@@ -319,49 +411,9 @@ rsync -a \
 	--exclude='scripts/' \
 	--exclude='wordpress-org-assets/' \
 	"${SCRIPT_DIR}/" "${TEMP_PLUGIN}/"
+prune_non_distribution_files "${TEMP_PLUGIN}"
 
 verify_pack_artifacts
-
-LMFWC_KEY_INJECT=""
-LMFWC_SECRET_INJECT=""
-if [[ -n "${LANDTECH_EXTRAS_PREMIUM_BUILD_CONSUMER_KEY:-}" && -n "${LANDTECH_EXTRAS_PREMIUM_BUILD_CONSUMER_SECRET:-}" ]]; then
-	LMFWC_KEY_INJECT="${LANDTECH_EXTRAS_PREMIUM_BUILD_CONSUMER_KEY}"
-	LMFWC_SECRET_INJECT="${LANDTECH_EXTRAS_PREMIUM_BUILD_CONSUMER_SECRET}"
-elif [[ -r "${SCRIPT_DIR}/.lmfwc-credentials.local" ]]; then
-	while IFS= read -r raw || [[ -n "${raw}" ]]; do
-		line="${raw#"${raw%%[![:space:]]*}"}"
-		line="${line%"${line##*[![:space:]]}"}"
-		line="${line//$'\r'/}"
-		[[ -z "${line}" ]] && continue
-		[[ "${line}" == \#* ]] && continue
-		if [[ -z "${LMFWC_KEY_INJECT}" ]]; then
-			LMFWC_KEY_INJECT="${line}"
-		elif [[ -z "${LMFWC_SECRET_INJECT}" ]]; then
-			LMFWC_SECRET_INJECT="${line}"
-			break
-		fi
-	done < "${SCRIPT_DIR}/.lmfwc-credentials.local"
-fi
-
-if [[ -f "${INJECT_SCRIPT}" ]]; then
-	if [[ -n "${LMFWC_KEY_INJECT}" && -n "${LMFWC_SECRET_INJECT}" ]]; then
-		echo "LMFWC inject: key length ${#LMFWC_KEY_INJECT}, secret length ${#LMFWC_SECRET_INJECT} (sizes only)."
-		export LANDTECH_EXTRAS_PREMIUM_BUILD_CONSUMER_KEY="${LMFWC_KEY_INJECT}"
-		export LANDTECH_EXTRAS_PREMIUM_BUILD_CONSUMER_SECRET="${LMFWC_SECRET_INJECT}"
-		export LANDTECH_EXTRAS_PREMIUM_BUILD_BLOB_KEY="${LANDTECH_EXTRAS_PREMIUM_BUILD_BLOB_KEY:-}"
-		export LANDTECH_EXTRAS_PREMIUM_BUILD_PLAINTEXT_IN_ZIP="${LANDTECH_EXTRAS_PREMIUM_BUILD_PLAINTEXT_IN_ZIP:-}"
-		if php "${INJECT_SCRIPT}" "${TEMP_PLUGIN}"; then
-			echo "Injected LMFWC_BAKED_INJECT_BLOCK into temp landtech-extras.php"
-		else
-			echo "LMFWC injection failed." >&2
-			exit 1
-		fi
-	else
-		echo "No LANDTECH_EXTRAS_PREMIUM_BUILD_* env or readable .lmfwc-credentials.local — zip uses empty baked defaults (enter REST keys on site or rebuild)."
-	fi
-else
-	echo "Missing ${INJECT_SCRIPT} — zip will not bake LMFWC credentials."
-fi
 
 ZIP_PREFIX="${PLUGIN_SLUG}"
 declare -a JUNK_EXCLUDES=()
@@ -405,6 +457,14 @@ fi
 	-x "${ZIP_PREFIX}/.git" \
 	-x "${ZIP_PREFIX}/.github/*" \
 	-x "${ZIP_PREFIX}/.wp-env.json" \
+	-x "${ZIP_PREFIX}/.wp-env.override.json" \
+	-x "${ZIP_PREFIX}/.wp-env/*" \
+	-x "${ZIP_PREFIX}/.env" \
+	-x "${ZIP_PREFIX}/.env.*" \
+	-x "${ZIP_PREFIX}/.npmrc" \
+	-x "${ZIP_PREFIX}/*.local" \
+	-x "${ZIP_PREFIX}/*.map" \
+	-x "${ZIP_PREFIX}/*.log" \
 	-x "${ZIP_PREFIX}/e2e/*" \
 	-x "${ZIP_PREFIX}/DIST/*" \
 	-x "${ZIP_PREFIX}/DIST" \
