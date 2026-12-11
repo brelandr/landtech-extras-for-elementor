@@ -197,11 +197,35 @@ class Flip_Box extends Extras_Widget {
 			)
 		);
 
+		$this->add_control(
+			'front_title_color',
+			array(
+				'label'     => __( 'Title Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#ffffff',
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-flip-box__front-title' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'front_desc_typo',
 				'selector' => '{{WRAPPER}} .ltxe-flip-box__front-desc',
+			)
+		);
+
+		$this->add_control(
+			'front_desc_color',
+			array(
+				'label'     => __( 'Description Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#e2e8f0',
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-flip-box__front-desc' => 'color: {{VALUE}};',
+				),
 			)
 		);
 
@@ -307,11 +331,35 @@ class Flip_Box extends Extras_Widget {
 			)
 		);
 
+		$this->add_control(
+			'back_title_color',
+			array(
+				'label'     => __( 'Title Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#ffffff',
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-flip-box__back-title' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'back_desc_typo',
 				'selector' => '{{WRAPPER}} .ltxe-flip-box__back-desc',
+			)
+		);
+
+		$this->add_control(
+			'back_desc_color',
+			array(
+				'label'     => __( 'Description Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#ffffff',
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-flip-box__back-desc' => 'color: {{VALUE}};',
+				),
 			)
 		);
 
@@ -382,7 +430,7 @@ class Flip_Box extends Extras_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array(
 					'px' => array(
-						'min' => 160,
+						'min' => 80,
 						'max' => 600,
 					),
 				),

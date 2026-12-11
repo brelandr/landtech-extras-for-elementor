@@ -335,6 +335,101 @@ class Pricing_Table extends Extras_Widget {
 			)
 		);
 
+		$this->add_control(
+			'card_background',
+			array(
+				'label'     => __( 'Background', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-pricing-table' => 'background-color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'description_heading',
+			array(
+				'label'     => __( 'Description', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'description_typo',
+				'selector' => '{{WRAPPER}} .ltxe-pricing-table__desc',
+			)
+		);
+
+		$this->add_control(
+			'description_color',
+			array(
+				'label'     => __( 'Description Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-pricing-table__desc' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'price_heading',
+			array(
+				'label'     => __( 'Price', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'price_typo',
+				'selector' => '{{WRAPPER}} .ltxe-pricing-table__price',
+			)
+		);
+
+		$this->add_control(
+			'price_color',
+			array(
+				'label'     => __( 'Price Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-pricing-table__price' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'features_heading',
+			array(
+				'label'     => __( 'Features', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'features_typo',
+				'selector' => '{{WRAPPER}} .ltxe-pricing-table__feature',
+			)
+		);
+
+		$this->add_control(
+			'features_color',
+			array(
+				'label'     => __( 'Features Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-pricing-table__feature' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
 		$this->end_controls_section();
 
 		$this->landtech_extras_register_button_style_controls(

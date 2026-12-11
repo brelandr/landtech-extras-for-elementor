@@ -242,6 +242,65 @@ class Tabs extends Extras_Widget {
 		);
 
 		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_style_panel',
+			array(
+				'label' => __( 'Panel', 'landtech-extras-for-elementor' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+
+		$this->add_control(
+			'panel_background',
+			array(
+				'label'     => __( 'Background', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-tabs__panel' => 'background-color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'panel_color',
+			array(
+				'label'     => __( 'Text Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-tabs__panel' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'panel_border',
+				'selector' => '{{WRAPPER}} .ltxe-tabs__panel',
+			)
+		);
+
+		$this->add_responsive_control(
+			'panel_padding',
+			array(
+				'label'      => __( 'Padding', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .ltxe-tabs__panel' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->landtech_extras_register_html_text_style_controls(
+			array(
+				'id'       => 'tab_panel',
+				'selector' => '{{WRAPPER}} .ltxe-tabs__panel',
+			)
+		);
+
+		$this->end_controls_section();
 	}
 
 	/**

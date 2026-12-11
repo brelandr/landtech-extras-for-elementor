@@ -66,15 +66,22 @@
 	font-size: 2rem;
 }
 
-.ltxe-flip-box__front-title,
-.ltxe-flip-box__back-title {
+/* Beat Elementor kit heading color on dark faces (kit h3 is ~#333). */
+.ltxe-flip-box .ltxe-flip-box__front-title,
+.ltxe-flip-box .ltxe-flip-box__back-title {
 	margin: 0 0 0.5rem;
 	font-size: 1.35rem;
+	color: #fff;
 }
 
-.ltxe-flip-box__front-desc,
-.ltxe-flip-box__back-desc {
+.ltxe-flip-box .ltxe-flip-box__front-desc,
+.ltxe-flip-box .ltxe-flip-box__back-desc {
 	margin: 0 0 1rem;
+	color: #e2e8f0;
+}
+
+.ltxe-flip-box .ltxe-flip-box__back .ltxe-flip-box__back-desc {
+	color: #fff;
 }
 
 .ltxe-flip-box a.ltxe-flip-box__btn,

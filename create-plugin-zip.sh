@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# LTWD zip hygiene: no ._*, .DS_Store, .git, node_modules, .cursor*, backups or secrets in any zip built here.
+[ -r "$HOME/wordpress-plugins/_shared/zip-hygiene.sh" ] && . "$HOME/wordpress-plugins/_shared/zip-hygiene.sh"
 #
 # WordPress "Installation failed. No valid plugins were found" usually means: missing bootstrap
 # PHP in the zip root folder, or the archive has no single top-level directory, or a stale zip was
@@ -215,6 +217,13 @@ verify_zip_forbidden_paths() {
 			exit 1
 		fi
 	done
+	# Plugin Check fixtures can sit below a nested tree, not only at the zip root.
+	hit="$(grep -E '/\.plugin-check/|test-plugin-write-file-with-errors|file-operations\.php' <<< "${listing}" | head -n 5 || true)"
+	if [[ -n "${hit}" ]]; then
+		echo "Error: distribution zip must not contain Plugin Check test fixtures (.plugin-check / file-operations.php)." >&2
+		echo "${hit}" >&2
+		exit 1
+	fi
 }
 
 verify_zip_readme_txt() {
@@ -320,6 +329,10 @@ rsync -a \
 	--exclude='wordpress-org-assets/' \
 	"${SCRIPT_DIR}/" "${TEMP_PLUGIN}/"
 
+# Drop Plugin Check's own test plugins (file-operations.php and the rest of .plugin-check)
+# even if a nested checkout is copied in later.
+find "${TEMP_PLUGIN}" -type d -name '.plugin-check' -prune -exec rm -rf {} +
+
 verify_pack_artifacts
 
 LMFWC_KEY_INJECT=""
@@ -414,6 +427,10 @@ fi
 	-x "${ZIP_PREFIX}/wordpress-org-assets" \
 	-x "${ZIP_PREFIX}/.plugin-check/*" \
 	-x "${ZIP_PREFIX}/.plugin-check" \
+	-x "*/.plugin-check/*" \
+	-x "*/.plugin-check" \
+	-x "*test-plugin-write-file-with-errors/*" \
+	-x "*file-operations.php" \
 	-x "${ZIP_PREFIX}/node_modules/*" \
 	-x "${ZIP_PREFIX}/vendor/*" \
 	-x "${ZIP_PREFIX}/assets/src/*" \

@@ -1,0 +1,12 @@
+.gitignore
+.distignore
+.lmfwc-credentials.local
+phpcs.xml.dist
+phpunit.xml.dist
+create-plugin-zip.sh
+.DS_Store
+.git/
+.github/
+node_modules/
+tests/
+vendor/

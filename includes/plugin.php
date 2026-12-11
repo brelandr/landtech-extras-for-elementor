@@ -1236,14 +1236,14 @@ class LandTechExtrasPlugin {
 			'landtech-extras-media-gallery',
 			plugins_url( '/modules/media-gallery/assets/css/ltxe-media-gallery.css', LANDTECH_EXTRAS__FILE__ ),
 			array( 'landtech-extras-glightbox' ),
-			LANDTECH_EXTRAS_VERSION . '-2'
+			LANDTECH_EXTRAS_VERSION . '-4'
 		);
 
 		wp_register_script(
 			'landtech-extras-media-gallery',
 			plugins_url( '/modules/media-gallery/assets/js/ltxe-media-gallery.js', LANDTECH_EXTRAS__FILE__ ),
 			array( 'jquery', 'landtech-extras-isotope', 'landtech-extras-glightbox' ),
-			LANDTECH_EXTRAS_VERSION . '-2',
+			LANDTECH_EXTRAS_VERSION . '-4',
 			true
 		);
 

@@ -107,12 +107,14 @@
 			} );
 		}
 
-		$selectFields.select2( {
-			containerCssClass: 'ee-select2 ee-form__field__control ee-form__field__control--text ee-form__field__control--select2',
-			dropdownCssClass: 'ee-select2__dropdown ee-select2__dropdown--' + scopeId,
-			minimumResultsForSearch: -1,
-			width: '100%',
-		} );
+		if ( $selectFields.length && $.fn.select2 ) {
+			$selectFields.select2( {
+				containerCssClass: 'ee-select2 ee-form__field__control ee-form__field__control--text ee-form__field__control--select2',
+				dropdownCssClass: 'ee-select2__dropdown ee-select2__dropdown--' + scopeId,
+				minimumResultsForSearch: -1,
+				width: '100%',
+			} );
+		}
 
 		if ( ! elementorFrontend.isEditMode() ) {
 			$form.on( 'submit', onFormSubmit );

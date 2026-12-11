@@ -3,8 +3,8 @@
 Contributors: brelandr
 Tags: elementor, pdf, accessibility, gallery, comparison-table
 Requires at least: 6.2
-Tested up to: 7.1
-Stable tag: 3.0.7
+Tested up to: 7.2
+Stable tag: 3.0.9
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -259,6 +259,9 @@ Before publishing a public GitHub mirror, verify any **Repository** or **Source*
 
 == Upgrade Notice ==
 
+= 3.0.9 =
+Style controls for Icon Box, Timeline, cards, FAQ, Tabs, and Posts overlay text. Designs stay the same until you set a value. Also fixes Flip Box colors, Media Gallery lazy images, and testimonial dots.
+
 = 3.0.7 =
 The bundled TableSorter file is a real script again. Update if a table on your site does not sort.
 
@@ -296,6 +299,20 @@ Maintenance release: Elementor 4.3.x compatibility headers and Plugin Check fixe
 Recommended update: new Tabs and Table of Contents widgets, plus Search Form **Include only** category restrictions and shorter custom search result URLs. Re-save Search Form widgets after updating if you use hidden category filters.
 
 == Changelog ==
+
+= 3.0.9 =
+* Add: Icon Box Style tab — description font size, box background, hover background, border, radius, padding, and title and description spacing. Icon size stays on the Icon tab.
+* Add: Timeline card border, plus Card content styles for headings, paragraphs, and links on custom items. Existing card colors stay until you set a value.
+* Add: Card and text controls on Interactive Card, Pricing Table, Team Members, Recipe, and Call to Action (eyebrow and subtext size), plus item styles on FAQ Accordion.
+* Add: Heading, paragraph, and link styles for the Tabs panel, FAQ Schema, and the Posts overlay (including hover). The overlay color control remains.
+* Add: Flip Box title and description colors so theme heading colors do not wash out the faces.
+* Fix: Interactive Cards stretch to the column height and keep the button at the bottom.
+* Fix: Media Gallery lazy images and picture sources load when they are already on screen.
+* Fix: Search Form no longer errors when Select2 is not loaded.
+* Fix: Testimonial dots use aria-current on buttons instead of tab markup.
+
+= 3.0.8 =
+* Compatibility: WordPress 7.2; `.pcpignore` excludes non-distributable dev files from Plugin Check scans; remove local LMFWC credential file from package.
 
 = 3.0.7 =
 * Fix: TableSorter ships as a real script again. The 3.0.6 file was a 14-byte "404: Not Found" response.

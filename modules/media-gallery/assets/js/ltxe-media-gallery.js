@@ -37,27 +37,59 @@
 		} else {
 			startIsotope();
 		}
-		if ( root.getAttribute( 'data-lazy' ) === '1' && 'IntersectionObserver' in window ) {
+		function revealLazy( img ) {
+			var picture = img.parentNode && img.parentNode.nodeName === 'PICTURE' ? img.parentNode : null;
+			if ( picture ) {
+				picture.querySelectorAll( 'source[data-srcset]' ).forEach( function ( source ) {
+					source.setAttribute( 'srcset', source.getAttribute( 'data-srcset' ) );
+					source.removeAttribute( 'data-srcset' );
+				} );
+			}
+			var src = img.getAttribute( 'data-src' );
+			if ( src ) {
+				img.setAttribute( 'src', src );
+				img.removeAttribute( 'data-src' );
+			}
+		}
+		var lazyImages = root.querySelectorAll( 'img[data-src]' );
+		function inView( img ) {
+			var rect = img.getBoundingClientRect();
+			var height = window.innerHeight || document.documentElement.clientHeight;
+			var width = window.innerWidth || document.documentElement.clientWidth;
+			return rect.bottom > 0 && rect.right > 0 && rect.top < height && rect.left < width;
+		}
+		function pump() {
+			lazyImages.forEach( function ( img ) {
+				if ( img.getAttribute( 'data-src' ) && inView( img ) ) {
+					revealLazy( img );
+				}
+			} );
+			if ( iso ) {
+				iso.layout();
+			}
+		}
+		if ( root.getAttribute( 'data-lazy' ) === '1' && lazyImages.length && 'IntersectionObserver' in window ) {
 			var observer = new IntersectionObserver( function ( entries ) {
 				entries.forEach( function ( entry ) {
 					if ( ! entry.isIntersecting ) {
 						return;
 					}
-					var img = entry.target;
-					var src = img.getAttribute( 'data-src' );
-					if ( src ) {
-						img.setAttribute( 'src', src );
-						img.removeAttribute( 'data-src' );
-					}
-					observer.unobserve( img );
-					if ( iso ) {
-						iso.layout();
-					}
+					revealLazy( entry.target );
+					observer.unobserve( entry.target );
 				} );
+				if ( iso ) {
+					iso.layout();
+				}
 			} );
-			root.querySelectorAll( 'img[data-src]' ).forEach( function ( img ) {
+			lazyImages.forEach( function ( img ) {
 				observer.observe( img );
 			} );
+			window.addEventListener( 'scroll', pump, { passive: true } );
+			window.addEventListener( 'resize', pump, { passive: true } );
+			window.addEventListener( 'load', pump );
+			pump();
+		} else {
+			lazyImages.forEach( revealLazy );
 		}
 		buttons.forEach( function ( button ) {
 			button.addEventListener( 'click', function () {

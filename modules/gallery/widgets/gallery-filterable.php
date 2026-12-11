@@ -179,10 +179,12 @@ class Gallery_Filterable extends Extras_Widget {
 			)
 		);
 
+		// Named filter_animation — Elementor treats a control named `animation` as an
+		// entrance animation and adds elementor-invisible until the user scrolls.
 		$this->add_control(
-			'animation',
+			'filter_animation',
 			array(
-				'label'   => __( 'Animation', 'landtech-extras-for-elementor' ),
+				'label'   => __( 'Filter Animation', 'landtech-extras-for-elementor' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'fade',
 				'options' => array(
@@ -239,6 +241,24 @@ class Gallery_Filterable extends Extras_Widget {
 	}
 
 	/**
+	 * Prevent Elementor entrance-animation collision with legacy `animation` setting.
+	 *
+	 * Older saves used control id `animation` (fade|scale|slide). Elementor's
+	 * element-base treats that as a motion entrance and hides the gallery until scroll.
+	 */
+	protected function add_render_attributes() {
+		$settings = $this->get_settings();
+		$legacy   = isset( $settings['animation'] ) ? (string) $settings['animation'] : '';
+		if ( in_array( $legacy, array( 'fade', 'scale', 'slide' ), true ) ) {
+			if ( empty( $settings['filter_animation'] ) ) {
+				$this->set_settings( 'filter_animation', $legacy );
+			}
+			$this->set_settings( 'animation', '' );
+		}
+		parent::add_render_attributes();
+	}
+
+	/**
 	 * @inheritDoc
 	 */
 	protected function render() {
@@ -248,7 +268,13 @@ class Gallery_Filterable extends Extras_Widget {
 		$pos      = isset( $settings['bar_position'] ) ? sanitize_key( (string) $settings['bar_position'] ) : 'above';
 		$style    = isset( $settings['button_style'] ) ? sanitize_key( (string) $settings['button_style'] ) : 'pill';
 		$layout   = isset( $settings['layout'] ) ? sanitize_text_field( (string) $settings['layout'] ) : 'masonry';
-		$anim     = isset( $settings['animation'] ) ? sanitize_key( (string) $settings['animation'] ) : 'fade';
+		$anim     = isset( $settings['filter_animation'] ) ? sanitize_key( (string) $settings['filter_animation'] ) : '';
+		if ( '' === $anim && isset( $settings['animation'] ) ) {
+			$anim = sanitize_key( (string) $settings['animation'] );
+		}
+		if ( '' === $anim || 'none' === $anim ) {
+			$anim = 'fade';
+		}
 		if ( 'fit-rows' === $layout ) {
 			$layout = 'fitRows';
 		}

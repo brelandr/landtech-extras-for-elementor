@@ -5073,6 +5073,22 @@ class Posts extends Posts_Base {
 
 			$this->end_controls_tabs();
 
+			$this->landtech_extras_register_html_text_style_controls(
+				[
+					'id'             => 'media_overlay_text',
+					'selector'       => '{{WRAPPER}} .ee-post__media .ee-post__media__content',
+					'hover_selector' => '{{WRAPPER}} .ee-post__media:hover .ee-post__media__content',
+					'heading_extra'  => [
+						'{{WRAPPER}} .ee-post__media .ee-post__media__content .ee-post__title__heading',
+						'{{WRAPPER}} .ee-post__media:hover .ee-post__media__content .ee-post__title__heading',
+					],
+					'text_extra'     => [
+						'{{WRAPPER}} .ee-post__media .ee-post__media__content .ee-post__excerpt',
+						'{{WRAPPER}} .ee-post__media:hover .ee-post__media__content .ee-post__excerpt',
+					],
+				]
+			);
+
 			$this->add_control(
 				'media_thumbnail_heading',
 				[

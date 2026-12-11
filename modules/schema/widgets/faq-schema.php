@@ -12,6 +12,8 @@ use LandTechExtras\Schema\Schema_Builder;
 use LandTechExtras\Schema\Schema_Validator;
 use Elementor\Controls_Manager;
 use Elementor\Repeater;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Typography;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -115,6 +117,73 @@ class Faq_Schema extends Extras_Widget {
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
+			)
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_style',
+			array(
+				'label' => __( 'Style', 'landtech-extras-for-elementor' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+
+		$this->add_control(
+			'item_background',
+			array(
+				'label'     => __( 'Item Background', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ee-faq-schema__item' => 'background-color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'item_border',
+				'selector' => '{{WRAPPER}} .ee-faq-schema__item',
+			)
+		);
+
+		$this->add_responsive_control(
+			'item_padding',
+			array(
+				'label'      => __( 'Padding', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .ee-faq-schema__item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'question_typo',
+				'selector' => '{{WRAPPER}} .ee-faq-schema__question',
+			)
+		);
+
+		$this->add_control(
+			'question_color',
+			array(
+				'label'     => __( 'Question Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ee-faq-schema__question' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->landtech_extras_register_html_text_style_controls(
+			array(
+				'id'       => 'faq_schema_answer',
+				'selector' => '{{WRAPPER}} .ee-faq-schema__answer',
 			)
 		);
 

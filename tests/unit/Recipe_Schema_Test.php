@@ -43,4 +43,42 @@ class Recipe_Schema_Test extends TestCase {
 		$this->assertSame( 'Recipe', $graph['@type'] );
 		$this->assertSame( 'Cookies', $graph['name'] );
 	}
+
+	public function test_instruction_step_includes_url_and_image() {
+		$step = Recipe_Schema::instruction_step(
+			'Step 1',
+			'Heat the oven.',
+			'https://example.com/recipe/#ltxe-recipe-1-step-1',
+			'https://example.com/cookies.jpg'
+		);
+		$this->assertSame( 'HowToStep', $step['@type'] );
+		$this->assertSame( 'https://example.com/recipe/#ltxe-recipe-1-step-1', $step['url'] );
+		$this->assertSame( 'https://example.com/cookies.jpg', $step['image'] );
+	}
+
+	public function test_video_requires_url_thumbnail_and_date() {
+		$missing = Recipe_Schema::build(
+			array(
+				'name'  => 'Cookies',
+				'video' => array(
+					'contentUrl' => 'https://example.com/cookies.mp4',
+				),
+			)
+		);
+		$this->assertArrayNotHasKey( 'video', $missing );
+
+		$graph = Recipe_Schema::build(
+			array(
+				'name'  => 'Cookies',
+				'image' => 'https://example.com/cookies.jpg',
+				'video' => array(
+					'contentUrl'   => 'https://example.com/cookies.mp4',
+					'thumbnailUrl' => 'https://example.com/cookies.jpg',
+					'uploadDate'   => '2026-10-15T12:00:00+00:00',
+				),
+			)
+		);
+		$this->assertSame( 'VideoObject', $graph['video']['@type'] );
+		$this->assertSame( 'https://example.com/cookies.jpg', $graph['image'] );
+	}
 }

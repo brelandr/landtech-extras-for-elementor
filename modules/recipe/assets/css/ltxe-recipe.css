@@ -21,6 +21,10 @@
 	cursor: pointer;
 }
 
+.ltxe-recipe__figure {
+	margin: 0 0 1rem;
+}
+
 .ltxe-recipe__image {
 	display: block;
 	width: 100%;
@@ -28,6 +32,16 @@
 	object-fit: cover;
 	border-radius: 12px;
 	margin-bottom: 1rem;
+}
+
+.ltxe-recipe__figure .ltxe-recipe__image {
+	margin-bottom: 0;
+}
+
+.ltxe-recipe__credit {
+	margin-top: 0.35rem;
+	font-size: 0.75rem;
+	color: #64748b;
 }
 
 .ltxe-recipe__title {

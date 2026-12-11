@@ -10,6 +10,7 @@ namespace LandTechExtras\Modules\Recipe\Widgets;
 use LandTechExtras\Base\Extras_Widget;
 use LandTechExtras\Modules\Recipe\Recipe_Schema;
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 
@@ -113,6 +114,19 @@ class Recipe extends Extras_Widget {
 			array(
 				'label' => __( 'Image', 'landtech-extras-for-elementor' ),
 				'type'  => Controls_Manager::MEDIA,
+			)
+		);
+
+		$this->add_control(
+			'recipe_video_url',
+			array(
+				'label'       => __( 'Video URL', 'landtech-extras-for-elementor' ),
+				'type'        => Controls_Manager::URL,
+				'options'     => false,
+				'default'     => array(
+					'url' => '',
+				),
+				'description' => __( 'Optional. A video is added to the recipe schema only when this URL, the recipe image, and the page publish date are all available.', 'landtech-extras-for-elementor' ),
 			)
 		);
 
@@ -454,6 +468,65 @@ class Recipe extends Extras_Widget {
 			)
 		);
 
+		$this->add_control(
+			'card_background',
+			array(
+				'label'     => __( 'Background', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-recipe' => 'background-color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'card_border',
+				'selector' => '{{WRAPPER}} .ltxe-recipe',
+			)
+		);
+
+		$this->add_responsive_control(
+			'card_radius',
+			array(
+				'label'      => __( 'Border Radius', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .ltxe-recipe' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'description_heading',
+			array(
+				'label'     => __( 'Description', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'description_typo',
+				'selector' => '{{WRAPPER}} .ltxe-recipe__desc',
+			)
+		);
+
+		$this->add_control(
+			'description_color',
+			array(
+				'label'     => __( 'Description Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-recipe__desc' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
 		$this->end_controls_section();
 	}
 
@@ -472,8 +545,20 @@ class Recipe extends Extras_Widget {
 		$total    = isset( $s['total_time'] ) ? absint( $s['total_time'] ) : 0;
 		$servings = isset( $s['servings'] ) ? (string) $s['servings'] : '';
 		$size     = isset( $s['serving_size'] ) ? (string) $s['serving_size'] : '';
+		$image_id = ( isset( $s['recipe_image']['id'] ) ) ? absint( $s['recipe_image']['id'] ) : 0;
 		$image    = ( isset( $s['recipe_image']['url'] ) && is_string( $s['recipe_image']['url'] ) ) ? $s['recipe_image']['url'] : '';
-		$rating   = isset( $s['rating'] ) ? (float) $s['rating'] : 0;
+		if ( '' === $image && function_exists( 'get_post_thumbnail_id' ) && function_exists( 'wp_get_attachment_image_url' ) ) {
+			$thumb_id = absint( get_post_thumbnail_id() );
+			if ( $thumb_id ) {
+				$thumb_url = wp_get_attachment_image_url( $thumb_id, 'full' );
+				if ( is_string( $thumb_url ) && '' !== $thumb_url ) {
+					$image    = $thumb_url;
+					$image_id = $thumb_id;
+				}
+			}
+		}
+		$image  = esc_url_raw( $image );
+		$rating = isset( $s['rating'] ) ? (float) $s['rating'] : 0;
 
 		$ingredients = array();
 		$ing_schema  = array();
@@ -491,33 +576,66 @@ class Recipe extends Extras_Widget {
 			}
 		}
 
-		$steps        = array();
-		$steps_schema = array();
+		$raw_steps = array();
 		if ( ! empty( $s['instructions'] ) && is_array( $s['instructions'] ) ) {
-			$n = 1;
 			foreach ( $s['instructions'] as $row ) {
 				if ( ! is_array( $row ) || empty( $row['step_text'] ) ) {
 					continue;
 				}
-				$img = ( isset( $row['step_image']['url'] ) && is_string( $row['step_image']['url'] ) ) ? $row['step_image']['url'] : '';
-				$steps[] = array(
+				$img = ( isset( $row['step_image']['url'] ) && is_string( $row['step_image']['url'] ) ) ? esc_url_raw( $row['step_image']['url'] ) : '';
+				if ( '' === $image && '' !== $img ) {
+					$image = $img;
+				}
+				$raw_steps[] = array(
 					'text'  => (string) $row['step_text'],
 					'image' => $img,
 				);
-				$how = array(
-					'@type' => 'HowToStep',
-					'name'  => sprintf(
-						/* translators: %d: step number */
-						__( 'Step %d', 'landtech-extras-for-elementor' ),
-						$n
-					),
-					'text'  => (string) $row['step_text'],
+			}
+		}
+
+		$permalink = '';
+		if ( function_exists( 'get_permalink' ) ) {
+			$permalink = get_permalink();
+		}
+		if ( ! is_string( $permalink ) || '' === $permalink ) {
+			$permalink = function_exists( 'home_url' ) ? home_url( '/' ) : '';
+		}
+		$permalink = esc_url_raw( (string) $permalink );
+		$widget_id = sanitize_key( (string) $this->get_id() );
+
+		$steps        = array();
+		$steps_schema = array();
+		$n            = 1;
+		foreach ( $raw_steps as $row ) {
+			$anchor     = 'ltxe-recipe-' . $widget_id . '-step-' . $n;
+			$step_image = ( '' !== $row['image'] ) ? $row['image'] : $image;
+			$step_name  = sprintf(
+				/* translators: %d: step number */
+				__( 'Step %d', 'landtech-extras-for-elementor' ),
+				$n
+			);
+			$step_url   = ( '' !== $permalink ) ? $permalink . '#' . $anchor : '';
+			$steps[]    = array(
+				'text'   => $row['text'],
+				'image'  => $row['image'],
+				'anchor' => $anchor,
+			);
+			$steps_schema[] = Recipe_Schema::instruction_step( $step_name, $row['text'], $step_url, $step_image );
+			++$n;
+		}
+
+		$video_url = ( isset( $s['recipe_video_url']['url'] ) && is_string( $s['recipe_video_url']['url'] ) ) ? esc_url_raw( $s['recipe_video_url']['url'] ) : '';
+		$video     = array();
+		if ( '' !== $video_url && '' !== $image && function_exists( 'get_post_time' ) ) {
+			$uploaded = (string) get_post_time( 'c', true );
+			if ( '' !== $uploaded ) {
+				$video = array(
+					'name'         => $name,
+					'description'  => $desc,
+					'contentUrl'   => $video_url,
+					'thumbnailUrl' => $image,
+					'uploadDate'   => $uploaded,
 				);
-				if ( '' !== $img ) {
-					$how['image'] = $img;
-				}
-				$steps_schema[] = $how;
-				++$n;
 			}
 		}
 
@@ -568,8 +686,14 @@ class Recipe extends Extras_Widget {
 				'recipeInstructions'  => $steps_schema,
 				'nutrition'           => $nutrition_schema,
 				'rating'              => $rating,
+				'video'               => $video,
 			)
 		);
+
+		$caption = '';
+		if ( $image_id && function_exists( 'wp_get_attachment_caption' ) ) {
+			$caption = (string) wp_get_attachment_caption( $image_id );
+		}
 
 		$json = wp_json_encode( $graph );
 		if ( ! is_string( $json ) ) {
@@ -581,7 +705,12 @@ class Recipe extends Extras_Widget {
 			echo '<button type="button" class="ltxe-recipe__print">' . esc_html__( 'Print recipe', 'landtech-extras-for-elementor' ) . '</button>';
 		}
 		if ( '' !== $image ) {
+			echo '<figure class="ltxe-recipe__figure">';
 			echo '<img class="ltxe-recipe__image" src="' . esc_url( $image ) . '" alt="' . esc_attr( $name ) . '" />';
+			if ( '' !== $caption ) {
+				echo '<figcaption class="ltxe-recipe__credit">' . esc_html( $caption ) . '</figcaption>';
+			}
+			echo '</figure>';
 		}
 		$title_tag   = $this->ltxe_sanitize_heading_tag( isset( $s['title_html_tag'] ) ? $s['title_html_tag'] : 'h3' );
 		$section_map = array(
@@ -622,7 +751,7 @@ class Recipe extends Extras_Widget {
 			echo '<' . esc_html( $section_tag ) . ' class="ltxe-recipe__heading">' . esc_html__( 'Instructions', 'landtech-extras-for-elementor' ) . '</' . esc_html( $section_tag ) . '>';
 			echo '<ol class="ltxe-recipe__steps">';
 			foreach ( $steps as $step ) {
-				echo '<li><span>' . esc_html( $step['text'] ) . '</span>';
+				echo '<li id="' . esc_attr( $step['anchor'] ) . '"><span>' . esc_html( $step['text'] ) . '</span>';
 				if ( '' !== $step['image'] ) {
 					echo '<img src="' . esc_url( $step['image'] ) . '" alt="" />';
 				}

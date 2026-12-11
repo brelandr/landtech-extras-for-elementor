@@ -60,6 +60,24 @@ class Recipe_Schema {
 		if ( ! empty( $args['image'] ) ) {
 			$out['image'] = (string) $args['image'];
 		}
+		if ( ! empty( $args['video'] ) && is_array( $args['video'] ) ) {
+			$video_url   = isset( $args['video']['contentUrl'] ) ? (string) $args['video']['contentUrl'] : '';
+			$video_thumb = isset( $args['video']['thumbnailUrl'] ) ? (string) $args['video']['thumbnailUrl'] : '';
+			$video_date  = isset( $args['video']['uploadDate'] ) ? (string) $args['video']['uploadDate'] : '';
+			if ( '' !== $video_url && '' !== $video_thumb && '' !== $video_date ) {
+				$video = array(
+					'@type'        => 'VideoObject',
+					'name'         => ( isset( $args['video']['name'] ) && '' !== (string) $args['video']['name'] ) ? (string) $args['video']['name'] : $name,
+					'contentUrl'   => $video_url,
+					'thumbnailUrl' => $video_thumb,
+					'uploadDate'   => $video_date,
+				);
+				if ( ! empty( $args['video']['description'] ) ) {
+					$video['description'] = (string) $args['video']['description'];
+				}
+				$out['video'] = $video;
+			}
+		}
 		foreach ( array( 'prepTime', 'cookTime', 'totalTime' ) as $key ) {
 			if ( ! empty( $args[ $key ] ) ) {
 				$out[ $key ] = (string) $args[ $key ];
@@ -99,5 +117,29 @@ class Recipe_Schema {
 			);
 		}
 		return $out;
+	}
+
+	/**
+	 * One HowToStep. URL and image are omitted when empty.
+	 *
+	 * @param string $name  Step name.
+	 * @param string $text  Step text.
+	 * @param string $url   Absolute URL, including a fragment when the step is on this page.
+	 * @param string $image Absolute image URL.
+	 * @return array
+	 */
+	public static function instruction_step( $name, $text, $url, $image ) {
+		$step = array(
+			'@type' => 'HowToStep',
+			'name'  => (string) $name,
+			'text'  => (string) $text,
+		);
+		if ( '' !== (string) $url ) {
+			$step['url'] = (string) $url;
+		}
+		if ( '' !== (string) $image ) {
+			$step['image'] = (string) $image;
+		}
+		return $step;
 	}
 }

@@ -656,7 +656,9 @@ class Testimonials extends Extras_Widget {
 				echo '</div>';
 			}
 			if ( isset( $settings['show_dots'] ) && 'yes' === $settings['show_dots'] ) {
-				echo '<div class="ltxe-testimonials__dots" role="tablist" aria-label="' . esc_attr__( 'Review slides', 'landtech-extras-for-elementor' ) . '"></div>';
+				// role=group (not tablist): dots are buttons, not tabs — avoids axe
+				// aria-required-children / aria-allowed-attr (aria-selected on button).
+				echo '<div class="ltxe-testimonials__dots" role="group" aria-label="' . esc_attr__( 'Review slides', 'landtech-extras-for-elementor' ) . '"></div>';
 			}
 			echo '<p class="ltxe-testimonials__status" aria-live="polite"></p>';
 		}
@@ -678,8 +680,9 @@ class Testimonials extends Extras_Widget {
 	 * @return void
 	 */
 	private function render_item( $item, $index, $show_avatar, $show_rating, $show_date, $show_source, $display ) {
-		$item_role = 'carousel' === $display ? 'group' : 'listitem';
-		echo '<article class="ltxe-testimonial" role="' . esc_attr( $item_role ) . '" data-index="' . esc_attr( (string) $index ) . '">';
+		// Native <article> only — role=group/listitem conflicts with article semantics
+		// (agentic / axe "ARIA role should be appropriate").
+		echo '<article class="ltxe-testimonial" data-index="' . esc_attr( (string) $index ) . '">';
 
 		if ( $show_rating && ! empty( $item['rating'] ) ) {
 			$full = (int) floor( (float) $item['rating'] );

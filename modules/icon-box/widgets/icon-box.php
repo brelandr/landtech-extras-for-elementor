@@ -4,6 +4,7 @@ namespace LandTechExtras\Modules\IconBox\Widgets;
 use LandTechExtras\Base\Extras_Widget;
 use Elementor\Controls_Manager;
 use Elementor\Icons_Manager;
+use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Box_Shadow;
 
@@ -243,6 +244,77 @@ class Icon_Box extends Extras_Widget {
 		);
 
 		$this->add_control(
+			'box_heading',
+			array(
+				'label' => __( 'Box', 'landtech-extras-for-elementor' ),
+				'type'  => Controls_Manager::HEADING,
+			)
+		);
+
+		$this->add_control(
+			'box_background',
+			array(
+				'label'     => __( 'Background', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-icon-box' => 'background-color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'box_background_hover',
+			array(
+				'label'     => __( 'Hover Background', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-icon-box:hover' => 'background-color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'box_border',
+				'selector' => '{{WRAPPER}} .ltxe-icon-box',
+			)
+		);
+
+		$this->add_responsive_control(
+			'box_radius',
+			array(
+				'label'      => __( 'Border Radius', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .ltxe-icon-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'box_padding',
+			array(
+				'label'      => __( 'Padding', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .ltxe-icon-box' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'icon_heading',
+			array(
+				'label'     => __( 'Icon', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_control(
 			'icon_color',
 			array(
 				'label'     => __( 'Icon Color', 'landtech-extras-for-elementor' ),
@@ -264,11 +336,104 @@ class Icon_Box extends Extras_Widget {
 			)
 		);
 
+		$this->add_control(
+			'title_heading',
+			array(
+				'label'     => __( 'Title', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typo',
 				'selector' => '{{WRAPPER}} .ltxe-icon-box__title',
+			)
+		);
+
+		$this->add_control(
+			'title_color',
+			array(
+				'label'     => __( 'Title Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-icon-box__title' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'title_spacing',
+			array(
+				'label'      => __( 'Spacing', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 80,
+					),
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .ltxe-icon-box__title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'description_heading',
+			array(
+				'label'     => __( 'Description', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'description_typo',
+				'selector' => '{{WRAPPER}} .ltxe-icon-box__desc',
+			)
+		);
+
+		$this->add_control(
+			'description_color',
+			array(
+				'label'     => __( 'Description Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-icon-box__desc' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'description_spacing',
+			array(
+				'label'      => __( 'Spacing', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 80,
+					),
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .ltxe-icon-box__desc' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'shadow_heading',
+			array(
+				'label'     => __( 'Shadow', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
 			)
 		);
 

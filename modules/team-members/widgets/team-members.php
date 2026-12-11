@@ -7,6 +7,7 @@ use Elementor\Repeater;
 use Elementor\Icons_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Image_Size;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -327,6 +328,94 @@ class Team_Members extends Extras_Widget {
 			array(
 				'name'     => 'card_shadow',
 				'selector' => '{{WRAPPER}} .ltxe-team-card',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'card_border',
+				'selector' => '{{WRAPPER}} .ltxe-team-card',
+			)
+		);
+
+		$this->add_responsive_control(
+			'card_radius',
+			array(
+				'label'      => __( 'Border Radius', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .ltxe-team-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'card_padding',
+			array(
+				'label'      => __( 'Padding', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .ltxe-team-card__body, {{WRAPPER}} .ltxe-team-card__back' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'role_heading',
+			array(
+				'label'     => __( 'Role', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'role_typo',
+				'selector' => '{{WRAPPER}} .ltxe-team-card__role',
+			)
+		);
+
+		$this->add_control(
+			'role_color',
+			array(
+				'label'     => __( 'Role Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-team-card__role' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'bio_heading',
+			array(
+				'label'     => __( 'Bio', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'bio_typo',
+				'selector' => '{{WRAPPER}} .ltxe-team-card__bio',
+			)
+		);
+
+		$this->add_control(
+			'bio_color',
+			array(
+				'label'     => __( 'Bio Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-team-card__bio' => 'color: {{VALUE}};',
+				),
 			)
 		);
 

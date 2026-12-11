@@ -1663,6 +1663,14 @@ class Timeline extends Posts_Base {
 				]
 			);
 
+			$this->add_group_control(
+				Group_Control_Border::get_type(),
+				[
+					'name' 		=> 'cards_border',
+					'selector' 	=> '{{WRAPPER}} .timeline-item__content-wrapper',
+				]
+			);
+
 			$this->add_responsive_control(
 				'animate_in',
 				[
@@ -1820,6 +1828,191 @@ class Timeline extends Posts_Base {
 					],
 					'condition'		=> [
 						'post_skin' => 'default',
+					],
+				]
+			);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_card_content',
+			[
+				'label' 	=> __( 'Card content', 'landtech-extras-for-elementor' ),
+				'tab' 		=> Controls_Manager::TAB_STYLE,
+				'condition'	=> [
+					'source!' => 'posts',
+				],
+			]
+		);
+
+			$wysiwyg = '{{WRAPPER}} .timeline-item__content__wysiwyg';
+
+			$this->add_control(
+				'card_content_headings_heading',
+				[
+					'label' => __( 'Headings', 'landtech-extras-for-elementor' ),
+					'type' 	=> Controls_Manager::HEADING,
+				]
+			);
+
+			$this->add_control(
+				'card_content_heading_color',
+				[
+					'label' 	=> __( 'Color', 'landtech-extras-for-elementor' ),
+					'type' 		=> Controls_Manager::COLOR,
+					'selectors' => [
+						$wysiwyg . ' h1' => 'color: {{VALUE}};',
+						$wysiwyg . ' h2' => 'color: {{VALUE}};',
+						$wysiwyg . ' h3' => 'color: {{VALUE}};',
+						$wysiwyg . ' h4' => 'color: {{VALUE}};',
+						$wysiwyg . ' h5' => 'color: {{VALUE}};',
+						$wysiwyg . ' h6' => 'color: {{VALUE}};',
+					],
+				]
+			);
+
+			$this->add_group_control(
+				Group_Control_Typography::get_type(),
+				[
+					'name' 		=> 'card_content_heading_typography',
+					'selector' 	=> $wysiwyg . ' h1, ' . $wysiwyg . ' h2, ' . $wysiwyg . ' h3, ' . $wysiwyg . ' h4, ' . $wysiwyg . ' h5, ' . $wysiwyg . ' h6',
+				]
+			);
+
+			$this->add_responsive_control(
+				'card_content_heading_spacing',
+				[
+					'label' 		=> __( 'Spacing', 'landtech-extras-for-elementor' ),
+					'type' 			=> Controls_Manager::SLIDER,
+					'size_units' 	=> [ 'px', 'em' ],
+					'range' 		=> [
+						'px' => [
+							'min' => 0,
+							'max' => 80,
+						],
+					],
+					'selectors' 	=> [
+						$wysiwyg . ' h1' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+						$wysiwyg . ' h2' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+						$wysiwyg . ' h3' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+						$wysiwyg . ' h4' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+						$wysiwyg . ' h5' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+						$wysiwyg . ' h6' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					],
+				]
+			);
+
+			$this->add_control(
+				'card_content_paragraphs_heading',
+				[
+					'label' 	=> __( 'Paragraphs', 'landtech-extras-for-elementor' ),
+					'type' 		=> Controls_Manager::HEADING,
+					'separator' => 'before',
+				]
+			);
+
+			$this->add_control(
+				'card_content_paragraph_color',
+				[
+					'label' 	=> __( 'Color', 'landtech-extras-for-elementor' ),
+					'type' 		=> Controls_Manager::COLOR,
+					'selectors' => [
+						$wysiwyg . ' p'  => 'color: {{VALUE}};',
+						$wysiwyg . ' li' => 'color: {{VALUE}};',
+					],
+				]
+			);
+
+			$this->add_group_control(
+				Group_Control_Typography::get_type(),
+				[
+					'name' 		=> 'card_content_paragraph_typography',
+					'selector' 	=> $wysiwyg . ' p, ' . $wysiwyg . ' li',
+				]
+			);
+
+			$this->add_responsive_control(
+				'card_content_paragraph_spacing',
+				[
+					'label' 		=> __( 'Spacing', 'landtech-extras-for-elementor' ),
+					'type' 			=> Controls_Manager::SLIDER,
+					'size_units' 	=> [ 'px', 'em' ],
+					'range' 		=> [
+						'px' => [
+							'min' => 0,
+							'max' => 80,
+						],
+					],
+					'selectors' 	=> [
+						$wysiwyg . ' p'  => 'margin-bottom: {{SIZE}}{{UNIT}};',
+						$wysiwyg . ' li' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					],
+				]
+			);
+
+			$this->add_control(
+				'card_content_links_heading',
+				[
+					'label' 	=> __( 'Links', 'landtech-extras-for-elementor' ),
+					'type' 		=> Controls_Manager::HEADING,
+					'separator' => 'before',
+				]
+			);
+
+			$this->add_control(
+				'card_content_link_color',
+				[
+					'label' 	=> __( 'Color', 'landtech-extras-for-elementor' ),
+					'type' 		=> Controls_Manager::COLOR,
+					'selectors' => [
+						$wysiwyg . ' a' => 'color: {{VALUE}};',
+					],
+				]
+			);
+
+			$this->add_control(
+				'card_content_link_color_hover',
+				[
+					'label' 	=> __( 'Hover Color', 'landtech-extras-for-elementor' ),
+					'type' 		=> Controls_Manager::COLOR,
+					'selectors' => [
+						$wysiwyg . ' a:hover' => 'color: {{VALUE}};',
+						$wysiwyg . ' a:focus' => 'color: {{VALUE}};',
+					],
+				]
+			);
+
+			$this->add_control(
+				'card_content_link_decoration',
+				[
+					'label' 	=> __( 'Underline', 'landtech-extras-for-elementor' ),
+					'type' 		=> Controls_Manager::SELECT,
+					'default' 	=> '',
+					'options' 	=> [
+						''          => __( 'Default', 'landtech-extras-for-elementor' ),
+						'underline' => __( 'Underline', 'landtech-extras-for-elementor' ),
+						'none'      => __( 'None', 'landtech-extras-for-elementor' ),
+					],
+					'selectors' => [
+						$wysiwyg . ' a' => 'text-decoration: {{VALUE}};',
+					],
+				]
+			);
+
+			$this->add_control(
+				'card_content_link_decoration_hover',
+				[
+					'label' 	=> __( 'Hover Underline', 'landtech-extras-for-elementor' ),
+					'type' 		=> Controls_Manager::SELECT,
+					'default' 	=> '',
+					'options' 	=> [
+						''          => __( 'Default', 'landtech-extras-for-elementor' ),
+						'underline' => __( 'Underline', 'landtech-extras-for-elementor' ),
+						'none'      => __( 'None', 'landtech-extras-for-elementor' ),
+					],
+					'selectors' => [
+						$wysiwyg . ' a:hover' => 'text-decoration: {{VALUE}};',
+						$wysiwyg . ' a:focus' => 'text-decoration: {{VALUE}};',
 					],
 				]
 			);

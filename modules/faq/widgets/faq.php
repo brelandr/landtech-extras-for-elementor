@@ -5,6 +5,7 @@ use LandTechExtras\Base\Extras_Widget;
 use Elementor\Controls_Manager;
 use Elementor\Repeater;
 use Elementor\Icons_Manager;
+use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -217,6 +218,64 @@ class Faq extends Extras_Widget {
 				'selectors'  => array(
 					'{{WRAPPER}} .ltxe-faq' => 'gap: {{SIZE}}{{UNIT}};',
 				),
+			)
+		);
+
+		$this->add_control(
+			'item_background',
+			array(
+				'label'     => __( 'Item Background', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-faq__item' => 'background-color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'item_border',
+				'selector' => '{{WRAPPER}} .ltxe-faq__item',
+			)
+		);
+
+		$this->add_responsive_control(
+			'item_radius',
+			array(
+				'label'      => __( 'Border Radius', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .ltxe-faq__item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'item_padding',
+			array(
+				'label'      => __( 'Padding', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .ltxe-faq__item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'answer_typo',
+				'selector' => '{{WRAPPER}} .ltxe-faq__answer',
+			)
+		);
+
+		$this->landtech_extras_register_html_text_style_controls(
+			array(
+				'id'       => 'faq_answer',
+				'selector' => '{{WRAPPER}} .ltxe-faq__answer',
 			)
 		);
 

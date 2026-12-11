@@ -324,6 +324,46 @@ class Cta extends Extras_Widget {
 			)
 		);
 
+		$this->add_control(
+			'eyebrow_color',
+			array(
+				'label'     => __( 'Eyebrow Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#ffffff',
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-cta__eyebrow' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'subtext_color',
+			array(
+				'label'     => __( 'Subtext Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#e2e8f0',
+				'selectors' => array(
+					'{{WRAPPER}} .ltxe-cta__sub' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'eyebrow_typo',
+				'selector' => '{{WRAPPER}} .ltxe-cta__eyebrow',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'subtext_typo',
+				'selector' => '{{WRAPPER}} .ltxe-cta__sub',
+			)
+		);
+
 		$this->end_controls_section();
 
 		$this->landtech_extras_register_button_style_controls(

@@ -67,8 +67,15 @@
 			if ( dotsWrap ) {
 				var buttons = dotsWrap.querySelectorAll( '.ltxe-testimonials__dot' );
 				buttons.forEach( function ( btn, i ) {
-					btn.classList.toggle( 'is-active', i === index );
-					btn.setAttribute( 'aria-selected', i === index ? 'true' : 'false' );
+					var on = i === index;
+					btn.classList.toggle( 'is-active', on );
+					// aria-current (not aria-selected) — dots are buttons in a group, not tabs.
+					if ( on ) {
+						btn.setAttribute( 'aria-current', 'true' );
+					} else {
+						btn.removeAttribute( 'aria-current' );
+					}
+					btn.removeAttribute( 'aria-selected' );
 				} );
 			}
 		}

@@ -500,6 +500,230 @@ abstract class Extras_Widget extends Widget_Base {
 	}
 
 	/**
+	 * Style controls for HTML inside a content box: headings, paragraphs, and links.
+	 *
+	 * Selectors include the element so they win over a single color painted onto every tag.
+	 * Nothing is filled in, so the current look stays until someone sets a value.
+	 *
+	 * @param array $args id, selector, optional hover_selector, heading_extra, text_extra.
+	 * @return void
+	 */
+	protected function landtech_extras_register_html_text_style_controls( $args ) {
+		$id = isset( $args['id'] ) ? sanitize_key( (string) $args['id'] ) : '';
+		$selector = isset( $args['selector'] ) ? trim( (string) $args['selector'] ) : '';
+		if ( '' === $id || '' === $selector ) {
+			return;
+		}
+
+		$roots = array( $selector );
+		if ( ! empty( $args['hover_selector'] ) ) {
+			$hover = trim( (string) $args['hover_selector'] );
+			if ( '' !== $hover ) {
+				$roots[] = $hover;
+			}
+		}
+
+		$heading_targets = $this->ltxe_html_style_targets( $roots, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
+		$text_targets    = $this->ltxe_html_style_targets( $roots, array( 'p', 'li' ) );
+		$link_targets    = $this->ltxe_html_style_targets( $roots, array( 'a' ) );
+		$link_hover      = $this->ltxe_html_style_targets( $roots, array( 'a:hover', 'a:focus' ) );
+
+		if ( isset( $args['heading_extra'] ) ) {
+			foreach ( (array) $args['heading_extra'] as $extra ) {
+				$extra = trim( (string) $extra );
+				if ( '' !== $extra ) {
+					$heading_targets[] = $extra;
+				}
+			}
+		}
+		if ( isset( $args['text_extra'] ) ) {
+			foreach ( (array) $args['text_extra'] as $extra ) {
+				$extra = trim( (string) $extra );
+				if ( '' !== $extra ) {
+					$text_targets[] = $extra;
+				}
+			}
+		}
+
+		$this->add_control(
+			$id . '_headings_heading',
+			array(
+				'label'     => __( 'Headings', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_control(
+			$id . '_heading_color',
+			array(
+				'label'     => __( 'Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => $this->ltxe_html_style_color_map( $heading_targets ),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => $id . '_heading_typography',
+				'selector' => implode( ', ', $heading_targets ),
+			)
+		);
+
+		$this->add_responsive_control(
+			$id . '_heading_spacing',
+			array(
+				'label'      => __( 'Spacing', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 80,
+					),
+				),
+				'selectors'  => $this->ltxe_html_style_property_map( $heading_targets, 'margin-bottom: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+
+		$this->add_control(
+			$id . '_paragraphs_heading',
+			array(
+				'label'     => __( 'Paragraphs', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_control(
+			$id . '_paragraph_color',
+			array(
+				'label'     => __( 'Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => $this->ltxe_html_style_color_map( $text_targets ),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => $id . '_paragraph_typography',
+				'selector' => implode( ', ', $text_targets ),
+			)
+		);
+
+		$this->add_responsive_control(
+			$id . '_paragraph_spacing',
+			array(
+				'label'      => __( 'Spacing', 'landtech-extras-for-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 80,
+					),
+				),
+				'selectors'  => $this->ltxe_html_style_property_map( $text_targets, 'margin-bottom: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+
+		$this->add_control(
+			$id . '_links_heading',
+			array(
+				'label'     => __( 'Links', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_control(
+			$id . '_link_color',
+			array(
+				'label'     => __( 'Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => $this->ltxe_html_style_color_map( $link_targets ),
+			)
+		);
+
+		$this->add_control(
+			$id . '_link_color_hover',
+			array(
+				'label'     => __( 'Hover Color', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => $this->ltxe_html_style_color_map( $link_hover ),
+			)
+		);
+
+		$this->add_control(
+			$id . '_link_decoration',
+			array(
+				'label'     => __( 'Underline', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => '',
+				'options'   => array(
+					''          => __( 'Default', 'landtech-extras-for-elementor' ),
+					'underline' => __( 'Underline', 'landtech-extras-for-elementor' ),
+					'none'      => __( 'None', 'landtech-extras-for-elementor' ),
+				),
+				'selectors' => $this->ltxe_html_style_property_map( $link_targets, 'text-decoration: {{VALUE}};' ),
+			)
+		);
+
+		$this->add_control(
+			$id . '_link_decoration_hover',
+			array(
+				'label'     => __( 'Hover Underline', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => '',
+				'options'   => array(
+					''          => __( 'Default', 'landtech-extras-for-elementor' ),
+					'underline' => __( 'Underline', 'landtech-extras-for-elementor' ),
+					'none'      => __( 'None', 'landtech-extras-for-elementor' ),
+				),
+				'selectors' => $this->ltxe_html_style_property_map( $link_hover, 'text-decoration: {{VALUE}};' ),
+			)
+		);
+	}
+
+	/**
+	 * @param array<int,string> $roots    Content selectors.
+	 * @param array<int,string> $suffixes Elements inside each root.
+	 * @return array<int,string>
+	 */
+	private function ltxe_html_style_targets( $roots, $suffixes ) {
+		$targets = array();
+		foreach ( $roots as $root ) {
+			foreach ( $suffixes as $suffix ) {
+				$targets[] = $root . ' ' . $suffix;
+			}
+		}
+		return $targets;
+	}
+
+	/**
+	 * @param array<int,string> $targets Selectors.
+	 * @return array<string,string>
+	 */
+	private function ltxe_html_style_color_map( $targets ) {
+		return $this->ltxe_html_style_property_map( $targets, 'color: {{VALUE}};' );
+	}
+
+	/**
+	 * @param array<int,string> $targets  Selectors.
+	 * @param string            $property CSS declaration.
+	 * @return array<string,string>
+	 */
+	private function ltxe_html_style_property_map( $targets, $property ) {
+		$map = array();
+		foreach ( $targets as $target ) {
+			$map[ $target ] = $property;
+		}
+		return $map;
+	}
+
+	/**
 	 * One-click button shape. Current leaves the widget as it is.
 	 *
 	 * @param string $id Control prefix, unique inside the widget.
