@@ -1,11 +1,32 @@
 /**
- * News ticker — pause + reduced-motion.
+ * News ticker — pause button + reduced-motion.
  */
 (function () {
 	'use strict';
 
 	function prefersReduced() {
 		return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	}
+
+	function setPaused(el, btn, paused) {
+		el.classList.toggle('is-paused', paused);
+		if (!btn) {
+			return;
+		}
+		btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+		btn.textContent = paused ? (btn.getAttribute('data-play') || 'Play') : (btn.getAttribute('data-pause') || 'Pause');
+	}
+
+	function bindPause(el) {
+		var btn = el.querySelector('.ltxe-nt__pause');
+		if (!btn || btn.getAttribute('data-ltxe-nt-bound')) {
+			return;
+		}
+		btn.setAttribute('data-ltxe-nt-bound', '1');
+		btn.addEventListener('click', function () {
+			var paused = btn.getAttribute('aria-pressed') === 'true';
+			setPaused(el, btn, !paused);
+		});
 	}
 
 	function init(scope) {
@@ -17,6 +38,7 @@
 					track.style.animation = 'none';
 				});
 			}
+			bindPause(el);
 		});
 	}
 

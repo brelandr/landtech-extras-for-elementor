@@ -77,6 +77,7 @@
 .ltxe-pricing-table a.ltxe-pricing-table__cta:active,
 .ltxe-pricing-table__cta {
 	display: inline-flex;
+	position: relative;
 	align-items: center;
 	justify-content: center;
 	min-height: 44px;
@@ -109,4 +110,17 @@
 .ltxe-pricing-toggle__btn.is-active {
 	background: #2271b1;
 	color: #fff;
+}
+
+.ltxe-pricing-table .screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
 }

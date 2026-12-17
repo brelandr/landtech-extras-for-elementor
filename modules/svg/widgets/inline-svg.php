@@ -480,11 +480,13 @@ class Inline_Svg extends Extras_Widget {
 
 		$this->print_path_color_styles( $settings );
 
-		if ( ! empty( $settings['link']['url'] ) ) {
+		$svg_href = ! empty( $settings['link']['url'] ) ? landtech_extras_safe_href( $settings['link']['url'] ) : '';
+
+		if ( '' !== $svg_href ) {
 
 			$tag = 'a';
 
-			$this->add_render_attribute( 'svg', 'href', $settings['link']['url'] );
+			$this->add_render_attribute( 'svg', 'href', $svg_href );
 
 			if ( $settings['link']['is_external'] ) {
 				$this->add_render_attribute( 'svg', 'target', '_blank' );

@@ -300,6 +300,7 @@ rsync -a \
 	--exclude='.wp-env.json' \
 	--exclude='.plugin-check/' \
 	--exclude='.distignore' \
+	--exclude='.pcpignore' \
 	--exclude='.release' \
 	--exclude='assets/blueprints/.htaccess' \
 	--exclude='e2e/' \
@@ -457,6 +458,7 @@ fi
 	-x "${ZIP_PREFIX}/lmfwc-credentials.local.example" \
 	-x "${ZIP_PREFIX}/.gitignore" \
 	-x "${ZIP_PREFIX}/.distignore" \
+	-x "${ZIP_PREFIX}/.pcpignore" \
 	-x "${ZIP_PREFIX}/.release" \
 	-x "${ZIP_PREFIX}/assets/blueprints/.htaccess" \
 	-x "${ZIP_PREFIX}/create-plugin-zip.sh" \

@@ -514,6 +514,9 @@ class Icon_Box extends Extras_Widget {
 		if ( '' !== $btn ) {
 			echo '<span class="ltxe-icon-box__btn">' . esc_html( $btn ) . '</span>';
 		}
+		if ( '' !== $url && ! empty( $settings['link']['is_external'] ) ) {
+			echo '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'landtech-extras-for-elementor' ) . '</span>';
+		}
 		echo '</div>';
 		if ( '' !== $url ) {
 			echo '</a>';

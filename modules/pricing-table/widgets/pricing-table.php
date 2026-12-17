@@ -504,14 +504,26 @@ class Pricing_Table extends Extras_Widget {
 			$url = add_query_arg( 'add-to-cart', $woo_id, wc_get_cart_url() );
 			echo '<a class="ltxe-pricing-table__cta" href="' . esc_url( $url ) . '">' . esc_html( $btn_text ) . '</a>';
 		} elseif ( ! empty( $settings['button_url']['url'] ) ) {
-			echo '<a class="ltxe-pricing-table__cta" href="' . esc_url( $settings['button_url']['url'] ) . '"';
+			$rels = array();
 			if ( ! empty( $settings['button_url']['is_external'] ) ) {
-				echo ' target="_blank" rel="noopener noreferrer"';
+				$rels[] = 'noopener';
+				$rels[] = 'noreferrer';
 			}
 			if ( ! empty( $settings['button_url']['nofollow'] ) ) {
-				echo ' rel="nofollow"';
+				$rels[] = 'nofollow';
 			}
-			echo '>' . esc_html( $btn_text ) . '</a>';
+			echo '<a class="ltxe-pricing-table__cta" href="' . esc_url( $settings['button_url']['url'] ) . '"';
+			if ( ! empty( $settings['button_url']['is_external'] ) ) {
+				echo ' target="_blank"';
+			}
+			if ( ! empty( $rels ) ) {
+				echo ' rel="' . esc_attr( implode( ' ', $rels ) ) . '"';
+			}
+			echo '>' . esc_html( $btn_text );
+			if ( ! empty( $settings['button_url']['is_external'] ) ) {
+				echo '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'landtech-extras-for-elementor' ) . '</span>';
+			}
+			echo '</a>';
 		}
 
 		echo '</article>';

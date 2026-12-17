@@ -706,7 +706,11 @@ class Skin_Bullets extends Skin_Base {
 		} else {
 
 			if ( '' !== $section['link'] && ! empty( $section['url'] ) ) {
-				$this->parent->add_render_attribute( $link_key, 'href', $section['url'] );
+				$section_href = landtech_extras_safe_href( $section['url'] );
+
+				if ( '' !== $section_href ) {
+					$this->parent->add_render_attribute( $link_key, 'href', $section_href );
+				}
 
 				if ( '' !== $section['link_new_window'] ) {
 					$this->parent->add_render_attribute( $link_key, 'target', '_blank' );

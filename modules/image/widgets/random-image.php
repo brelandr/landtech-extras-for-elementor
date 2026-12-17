@@ -465,8 +465,10 @@ class Random_Image extends Extras_Widget {
 		}
 
 		if ( $link ) {
-			if ( ! empty( $link['url'] ) ) {
-				$this->add_render_attribute( 'link', 'href', $link['url'] );
+			$image_href = ! empty( $link['url'] ) ? landtech_extras_safe_href( $link['url'] ) : '';
+
+			if ( '' !== $image_href ) {
+				$this->add_render_attribute( 'link', 'href', $image_href );
 			}
 
 			if ( ! empty( $link['is_external'] ) ) {

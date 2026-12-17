@@ -546,11 +546,13 @@ class Text_Divider extends Extras_Widget {
 
 		$this->add_inline_editing_attributes( 'text', 'basic' );
 
-		if ( ! empty( $settings['link']['url'] ) ) {
+		$divider_href = ! empty( $settings['link']['url'] ) ? landtech_extras_safe_href( $settings['link']['url'] ) : '';
+
+		if ( '' !== $divider_href ) {
 
 			$has_link = true;
 
-			$this->add_render_attribute( 'link', 'href', $settings['link']['url'] );
+			$this->add_render_attribute( 'link', 'href', $divider_href );
 
 			if ( $settings['link']['is_external'] ) {
 				$this->add_render_attribute( 'link', 'target', '_blank' );

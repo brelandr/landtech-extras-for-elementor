@@ -211,6 +211,15 @@
 	}
 }
 
+/* Mobile: a full-bleed square photo is taller than the screen, so the name and the next card sit below the fold. */
+@media (max-width: 767px) {
+	.ltxe-team:not(.ltxe-team--shape-circle):not(.ltxe-team--shape-hexagon) .ltxe-team-card__photo img,
+	.ltxe-team:not(.ltxe-team--shape-circle):not(.ltxe-team--shape-hexagon) .ltxe-team-card__photo--placeholder {
+		aspect-ratio: 3 / 2;
+		object-position: center 18%;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.ltxe-team--overlay .ltxe-team-card__body,
 	.ltxe-team--flip .ltxe-team-card__inner {

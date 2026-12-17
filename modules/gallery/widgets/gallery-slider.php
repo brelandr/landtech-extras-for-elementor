@@ -4064,8 +4064,10 @@ class Gallery_Slider extends Extras_Widget {
 
 				$media_tag = 'a';
 
-				if ( ! empty( $link['url'] ) ) {
-					$this->add_render_attribute( $media_key, 'href', $link['url'] );
+				$slide_href = ! empty( $link['url'] ) ? landtech_extras_safe_href( $link['url'] ) : '';
+
+				if ( '' !== $slide_href ) {
+					$this->add_render_attribute( $media_key, 'href', $slide_href );
 				}
 
 				if ( ! empty( $link['is_external'] ) ) {

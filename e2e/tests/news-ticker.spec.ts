@@ -25,6 +25,7 @@ const html = `<div class="ltxe-nt ltxe-nt--medium ltxe-nt--left ltxe-nt--pause" 
 			</span>
 		</div>
 	</div>
+	<button type="button" class="ltxe-nt__pause" aria-pressed="false" data-pause="Pause" data-play="Play">Pause</button>
 </div>`;
 
 async function load(page: Page, reduced = false): Promise<void> {
@@ -55,6 +56,19 @@ test.describe('F10 News Ticker', () => {
 		await page.locator('.ltxe-nt').hover();
 		const state = await page.locator('.ltxe-nt__track').evaluate((el) => getComputedStyle(el).animationPlayState);
 		expect(state).toBe('paused');
+	});
+
+	test('pause button stops and restarts the scroll', async ({ page }) => {
+		await load(page);
+		const button = page.locator('.ltxe-nt__pause');
+		await button.click();
+		await expect(button).toHaveAttribute('aria-pressed', 'true');
+		await expect(button).toHaveText('Play');
+		const paused = await page.locator('.ltxe-nt__track').evaluate((el) => getComputedStyle(el).animationPlayState);
+		expect(paused).toBe('paused');
+		await button.click();
+		await expect(button).toHaveAttribute('aria-pressed', 'false');
+		await expect(button).toHaveText('Pause');
 	});
 
 	test('prefers-reduced-motion lists items statically', async ({ page }) => {

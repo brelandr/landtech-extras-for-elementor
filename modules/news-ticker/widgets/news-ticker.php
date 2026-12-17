@@ -373,19 +373,24 @@ class News_Ticker extends Extras_Widget {
 		if ( ! empty( $settings['label'] ) ) {
 			echo '<span class="ltxe-nt__label">' . esc_html( (string) $settings['label'] ) . '</span>';
 		}
-		echo '<div class="ltxe-nt__viewport"' . ( $pause ? ' tabindex="0"' : '' ) . '><div class="ltxe-nt__track">';
-		$this->render_set( $items, $sep );
-		$this->render_set( $items, $sep );
-		echo '</div></div></div>';
+		echo '<div class="ltxe-nt__viewport"><div class="ltxe-nt__track">';
+		$this->render_set( $items, $sep, false );
+		$this->render_set( $items, $sep, true );
+		echo '</div></div>';
+		echo '<button type="button" class="ltxe-nt__pause" aria-pressed="false" data-pause="' . esc_attr__( 'Pause', 'landtech-extras-for-elementor' ) . '" data-play="' . esc_attr__( 'Play', 'landtech-extras-for-elementor' ) . '">';
+		echo esc_html__( 'Pause', 'landtech-extras-for-elementor' );
+		echo '</button>';
+		echo '</div>';
 	}
 
 	/**
-	 * @param array<int,array{text:string,url:string}> $items Items.
-	 * @param string                                   $sep   Separator.
+	 * @param array<int,array{text:string,url:string}> $items     Items.
+	 * @param string                                   $sep       Separator.
+	 * @param bool                                     $duplicate True for the visual copy screen readers skip.
 	 * @return void
 	 */
-	private function render_set( $items, $sep ) {
-		echo '<span class="ltxe-nt__set">';
+	private function render_set( $items, $sep, $duplicate = false ) {
+		echo '<span class="ltxe-nt__set"' . ( $duplicate ? ' aria-hidden="true"' : '' ) . '>';
 		foreach ( $items as $index => $item ) {
 			if ( $index > 0 && '' !== $sep ) {
 				echo '<span class="ltxe-nt__sep" aria-hidden="true">' . esc_html( $sep ) . '</span>';

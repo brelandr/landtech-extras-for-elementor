@@ -1411,10 +1411,12 @@ class Button_Group extends Extras_Widget {
 					$_has_tooltip = true;
 				}
 
-				if ( ! empty( $item['link']['url'] ) ) {
+				$button_href = ! empty( $item['link']['url'] ) ? landtech_extras_safe_href( $item['link']['url'] ) : '';
+
+				if ( '' !== $button_href ) {
 
 					$this->add_render_attribute( $button_key, 'class', 'ee-button-link' );
-					$this->add_render_attribute( $wrapper_key, 'href', $item['link']['url'] );
+					$this->add_render_attribute( $wrapper_key, 'href', $button_href );
 
 					if ( ! empty( $item['link']['is_external'] ) ) {
 						$this->add_render_attribute( $wrapper_key, 'target', '_blank' );

@@ -26,6 +26,11 @@ class Landtech_Extras_Svg_Sanitizer {
 		'audio',
 		'video',
 		'style',
+		'set',
+		'animate',
+		'animatetransform',
+		'animatemotion',
+		'mpath',
 	);
 
 	/**
@@ -350,17 +355,37 @@ class Landtech_Extras_Svg_Sanitizer {
 			return false;
 		}
 
+		$value = $this->normalize_url_value( $value );
+
+		if ( '' === $value ) {
+			return false;
+		}
+
 		if ( $this->contains_script_payload( $value ) ) {
 			return true;
 		}
-
-		$value = trim( $value );
 
 		if ( 0 === strpos( $value, '#' ) ) {
 			return false;
 		}
 
 		return (bool) preg_match( '/^(https?:|ftp:|file:|\/\/)/i', $value );
+	}
+
+	/**
+	 * Decode entities and remove whitespace hidden inside a URL scheme.
+	 *
+	 * Browsers still treat java\tscript: as javascript:. DOMDocument has already
+	 * decoded numeric entities by the time an attribute value reaches this check.
+	 *
+	 * @param string $value Attribute value.
+	 * @return string
+	 */
+	private function normalize_url_value( $value ) {
+		$value = html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$value = preg_replace( '/[\x00-\x20]+/', '', $value );
+
+		return is_string( $value ) ? $value : '';
 	}
 
 	/**

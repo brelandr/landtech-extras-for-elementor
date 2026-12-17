@@ -315,6 +315,9 @@ class Social_Share extends Extras_Widget {
 		} else {
 			echo '<span class="screen-reader-text">' . esc_html( $label ) . '</span>';
 		}
+		if ( ! $is_btn && 'email' !== $platform ) {
+			echo '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'landtech-extras-for-elementor' ) . '</span>';
+		}
 		if ( $is_btn ) {
 			echo '</button>';
 		} else {

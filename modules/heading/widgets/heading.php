@@ -362,8 +362,10 @@ class Heading extends Extras_Widget {
 			$this->add_render_attribute( 'heading', 'class', 'elementor-size-' . $settings['size'] );
 		}
 
-		if ( ! empty( $settings['link']['url'] ) ) {
-			$this->add_render_attribute( 'link', 'href', $settings['link']['url'] );
+		$heading_href = ! empty( $settings['link']['url'] ) ? landtech_extras_safe_href( $settings['link']['url'] ) : '';
+
+		if ( '' !== $heading_href ) {
+			$this->add_render_attribute( 'link', 'href', $heading_href );
 
 			if ( $settings['link']['is_external'] ) {
 				$this->add_render_attribute( 'link', 'target', '_blank' );
@@ -374,7 +376,7 @@ class Heading extends Extras_Widget {
 			}
 		}
 
-		if ( ! empty( $settings['link']['url'] ) ) { 
+		if ( '' !== $heading_href ) {
 			?><a <?php $this->print_render_attribute_string( 'link' ); ?>><?php
 		} ?>
 
@@ -384,7 +386,7 @@ class Heading extends Extras_Widget {
 				$this->render_heading_long_shadow();
 			?></<?php echo esc_html( $this->ltxe_sanitize_heading_tag( $settings['header_size'] ) ); ?>>
 
-		<?php if ( ! empty( $settings['link']['url'] ) ) {
+		<?php if ( '' !== $heading_href ) {
 			?></a><?php
 		}
 	}

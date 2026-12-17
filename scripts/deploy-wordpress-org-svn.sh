@@ -130,6 +130,9 @@ rsync_excludes=(
 	--exclude='*.zip'
 	--exclude='.lmfwc-credentials.local'
 	--exclude='.distignore'
+	--exclude='.pcpignore'
+	--exclude='.gitignore'
+	--exclude='.DS_Store'
 	--exclude='.release'
 	--exclude='scripts/'
 	--exclude='wordpress-org-assets/'
@@ -271,6 +274,9 @@ main() {
 	svn update trunk assets tags
 
 	sync_trunk
+	# Plugin Check rejects hidden files. rsync --delete does not remove excluded names already in trunk.
+	rm -f "${SVN_DIR}/trunk/.pcpignore" "${SVN_DIR}/trunk/.gitignore"
+	find "${SVN_DIR}/trunk" -name '.DS_Store' -delete
 	verify_pack_tree "${SVN_DIR}/trunk"
 	stage_trunk
 

@@ -2694,7 +2694,11 @@ class Gallery extends Extras_Widget {
 			if ( $is_video && ! empty( $item['video_url']['url'] ) ) {
 				$media_tag = 'a';
 				$item_link = esc_url_raw( $item['video_url']['url'] );
-				$this->add_render_attribute( $media_key, 'href', $item_link );
+				$safe_item_link = landtech_extras_safe_href( (string) $item_link );
+
+				if ( '' !== $safe_item_link ) {
+					$this->add_render_attribute( $media_key, 'href', $safe_item_link );
+				}
 				$this->add_render_attribute( $media_key, 'class', 'ee-gallery__media--video glightbox' );
 				$this->add_render_attribute( $media_key, 'data-type', 'video' );
 				$this->add_render_attribute( $item_key, 'class', 'ee-gallery__item--video' );
@@ -2738,7 +2742,11 @@ class Gallery extends Extras_Widget {
 
 				}
 
-				$this->add_render_attribute( $media_key, 'href', $item_link );
+				$safe_item_link = landtech_extras_safe_href( (string) $item_link );
+
+				if ( '' !== $safe_item_link ) {
+					$this->add_render_attribute( $media_key, 'href', $safe_item_link );
+				}
 			}
 
 			if ( 'yes' === $settings['tilt_enable'] ) {
@@ -2867,7 +2875,11 @@ class Gallery extends Extras_Widget {
 
 				}
 
-				$this->add_render_attribute( $gallery_media_key, 'href', $item_link );
+				$safe_item_link = landtech_extras_safe_href( (string) $item_link );
+
+				if ( '' !== $safe_item_link ) {
+					$this->add_render_attribute( $gallery_media_key, 'href', $safe_item_link );
+				}
 			}
 
 			if ( 'yes' === $settings['tilt_enable'] ) {
@@ -3027,7 +3039,11 @@ class Gallery extends Extras_Widget {
 					$this->add_render_attribute( $media_key, 'target', '_blank' );
 				}
 
-				$this->add_render_attribute( $media_key, 'href', $item_link );
+				$safe_item_link = landtech_extras_safe_href( (string) $item_link );
+
+				if ( '' !== $safe_item_link ) {
+					$this->add_render_attribute( $media_key, 'href', $safe_item_link );
+				}
 			}
 
 			if ( 'yes' === $settings['tilt_enable'] ) {

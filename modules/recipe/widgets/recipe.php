@@ -589,6 +589,8 @@ class Recipe extends Extras_Widget {
 				$raw_steps[] = array(
 					'text'  => (string) $row['step_text'],
 					'image' => $img,
+					'alt'   => $this->media_alt( isset( $row['step_image'] ) ? $row['step_image'] : array() ),
+					'id'    => isset( $row['step_image']['id'] ) ? absint( $row['step_image']['id'] ) : 0,
 				);
 			}
 		}
@@ -618,6 +620,8 @@ class Recipe extends Extras_Widget {
 			$steps[]    = array(
 				'text'   => $row['text'],
 				'image'  => $row['image'],
+				'alt'    => isset( $row['alt'] ) ? (string) $row['alt'] : '',
+				'id'     => isset( $row['id'] ) ? absint( $row['id'] ) : 0,
 				'anchor' => $anchor,
 			);
 			$steps_schema[] = Recipe_Schema::instruction_step( $step_name, $row['text'], $step_url, $step_image );
@@ -690,6 +694,14 @@ class Recipe extends Extras_Widget {
 			)
 		);
 
+		$image_alt = $this->media_alt( isset( $s['recipe_image'] ) ? $s['recipe_image'] : array() );
+		if ( '' === $image_alt && $image_id ) {
+			$image_alt = sanitize_text_field( (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) );
+		}
+		if ( '' === $image_alt ) {
+			$image_alt = $name;
+		}
+
 		$caption = '';
 		if ( $image_id && function_exists( 'wp_get_attachment_caption' ) ) {
 			$caption = (string) wp_get_attachment_caption( $image_id );
@@ -706,7 +718,9 @@ class Recipe extends Extras_Widget {
 		}
 		if ( '' !== $image ) {
 			echo '<figure class="ltxe-recipe__figure">';
-			echo '<img class="ltxe-recipe__image" src="' . esc_url( $image ) . '" alt="' . esc_attr( $name ) . '" />';
+			echo '<img class="ltxe-recipe__image" src="' . esc_url( $image ) . '" alt="' . esc_attr( $image_alt ) . '"';
+			$this->image_dimension_attrs( $image_id );
+			echo ' />';
 			if ( '' !== $caption ) {
 				echo '<figcaption class="ltxe-recipe__credit">' . esc_html( $caption ) . '</figcaption>';
 			}
@@ -753,7 +767,11 @@ class Recipe extends Extras_Widget {
 			foreach ( $steps as $step ) {
 				echo '<li id="' . esc_attr( $step['anchor'] ) . '"><span>' . esc_html( $step['text'] ) . '</span>';
 				if ( '' !== $step['image'] ) {
-					echo '<img src="' . esc_url( $step['image'] ) . '" alt="" />';
+					$step_alt = isset( $step['alt'] ) ? (string) $step['alt'] : '';
+					$step_id  = isset( $step['id'] ) ? absint( $step['id'] ) : 0;
+					echo '<img src="' . esc_url( $step['image'] ) . '" alt="' . esc_attr( $step_alt ) . '"';
+					$this->image_dimension_attrs( $step_id );
+					echo ' />';
 				}
 				echo '</li>';
 			}
@@ -777,5 +795,48 @@ class Recipe extends Extras_Widget {
 			)
 		);
 		echo '</article>';
+	}
+
+	/**
+	 * Editor alt on a media control, otherwise the Media Library alt.
+	 *
+	 * @param mixed $image Media control value.
+	 * @return string
+	 */
+	private function media_alt( $image ) {
+		if ( ! is_array( $image ) ) {
+			return '';
+		}
+		if ( isset( $image['alt'] ) && is_string( $image['alt'] ) && '' !== trim( $image['alt'] ) ) {
+			return sanitize_text_field( $image['alt'] );
+		}
+		$id = isset( $image['id'] ) ? absint( $image['id'] ) : 0;
+		if ( $id < 1 ) {
+			return '';
+		}
+		return sanitize_text_field( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+	}
+
+	/**
+	 * Width and height from the attachment so the image keeps its aspect ratio while loading.
+	 *
+	 * @param int $id Attachment ID.
+	 * @return void
+	 */
+	private function image_dimension_attrs( $id ) {
+		$id = absint( $id );
+		if ( $id < 1 ) {
+			return;
+		}
+		$meta = wp_get_attachment_metadata( $id );
+		if ( ! is_array( $meta ) ) {
+			return;
+		}
+		$width  = isset( $meta['width'] ) ? absint( $meta['width'] ) : 0;
+		$height = isset( $meta['height'] ) ? absint( $meta['height'] ) : 0;
+		if ( $width < 1 || $height < 1 ) {
+			return;
+		}
+		echo ' width="' . esc_attr( (string) $width ) . '" height="' . esc_attr( (string) $height ) . '"';
 	}
 }

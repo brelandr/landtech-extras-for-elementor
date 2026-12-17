@@ -1557,11 +1557,13 @@ class Table extends Extras_Widget {
 		$cell_text_key 			= $this->get_repeater_setting_key( 'cell-text', 'rows', $index );
 		$cell_text_inner_key 	= $this->get_repeater_setting_key( 'cell-text-inner', 'rows', $index );
 
-		if ( ! empty( $row['link']['url'] ) ) {
+		$cell_href = ! empty( $row['link']['url'] ) ? landtech_extras_safe_href( $row['link']['url'] ) : '';
+
+		if ( '' !== $cell_href ) {
 
 			$text_tag = 'a';
 
-			$this->add_render_attribute( $cell_text_key, 'href', $row['link']['url'] );
+			$this->add_render_attribute( $cell_text_key, 'href', $cell_href );
 
 			if ( $row['link']['is_external'] ) {
 				$this->add_render_attribute( $cell_text_key, 'target', '_blank' );

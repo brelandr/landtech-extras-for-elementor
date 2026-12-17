@@ -3219,7 +3219,11 @@ class Switcher extends Extras_Widget {
 			}
 		}
 
-		$this->add_render_attribute( $key, 'href', $this->get_item_link( $item ) );
+		$item_href = landtech_extras_safe_href( (string) $this->get_item_link( $item ) );
+
+		if ( '' !== $item_href ) {
+			$this->add_render_attribute( $key, 'href', $item_href );
+		}
 	}
 
 }

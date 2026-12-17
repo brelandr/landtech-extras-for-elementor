@@ -1428,11 +1428,13 @@ class Hotspots extends Extras_Widget {
 						$this->add_render_attribute( $hotspot_key, 'class', $item['css_classes'] );
 					}
 
-					if ( ! empty( trim( $item['link']['url'] ) ) ) {
+					$hotspot_href = ! empty( $item['link']['url'] ) ? landtech_extras_safe_href( $item['link']['url'] ) : '';
+
+					if ( '' !== $hotspot_href ) {
 
 						$hotspot_tag = 'a';
 
-						$this->add_render_attribute( $hotspot_key, 'href', $item['link']['url'] );
+						$this->add_render_attribute( $hotspot_key, 'href', $hotspot_href );
 
 						if ( $item['link']['is_external'] ) {
 							$this->add_render_attribute( $hotspot_key, 'target', '_blank' );

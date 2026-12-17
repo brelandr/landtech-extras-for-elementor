@@ -515,6 +515,49 @@ class Flip_Box extends Extras_Widget {
 	}
 
 	/**
+	 * Editor alt on the media control, otherwise the Media Library alt.
+	 *
+	 * @param array<string,mixed> $image front_image control value.
+	 * @return string
+	 */
+	private function front_image_alt( $image ) {
+		if ( ! is_array( $image ) ) {
+			return '';
+		}
+		if ( isset( $image['alt'] ) && is_string( $image['alt'] ) && '' !== trim( $image['alt'] ) ) {
+			return sanitize_text_field( $image['alt'] );
+		}
+		$id = isset( $image['id'] ) ? absint( $image['id'] ) : 0;
+		if ( $id < 1 ) {
+			return '';
+		}
+		return sanitize_text_field( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+	}
+
+	/**
+	 * Width and height from the attachment so the image keeps its aspect ratio while loading.
+	 *
+	 * @param int $id Attachment ID.
+	 * @return void
+	 */
+	private function image_dimension_attrs( $id ) {
+		$id = absint( $id );
+		if ( $id < 1 ) {
+			return;
+		}
+		$meta = wp_get_attachment_metadata( $id );
+		if ( ! is_array( $meta ) ) {
+			return;
+		}
+		$width  = isset( $meta['width'] ) ? absint( $meta['width'] ) : 0;
+		$height = isset( $meta['height'] ) ? absint( $meta['height'] ) : 0;
+		if ( $width < 1 || $height < 1 ) {
+			return;
+		}
+		echo ' width="' . esc_attr( (string) $width ) . '" height="' . esc_attr( (string) $height ) . '"';
+	}
+
+	/**
 	 * @param array<string,mixed> $settings Settings.
 	 * @return void
 	 */
@@ -525,7 +568,11 @@ class Flip_Box extends Extras_Widget {
 			Icons_Manager::render_icon( $settings['front_icon'], array( 'aria-hidden' => 'true' ) );
 			echo '</span>';
 		} elseif ( 'image' === $graphic && ! empty( $settings['front_image']['url'] ) ) {
-			echo '<img class="ltxe-flip-box__graphic" src="' . esc_url( $settings['front_image']['url'] ) . '" alt="" />';
+			$alt = $this->front_image_alt( $settings['front_image'] );
+			$id  = isset( $settings['front_image']['id'] ) ? absint( $settings['front_image']['id'] ) : 0;
+			echo '<img class="ltxe-flip-box__graphic" src="' . esc_url( $settings['front_image']['url'] ) . '" alt="' . esc_attr( $alt ) . '"';
+			$this->image_dimension_attrs( $id );
+			echo ' />';
 		}
 		$heading_tag = $this->ltxe_sanitize_heading_tag( isset( $settings['title_html_tag'] ) ? $settings['title_html_tag'] : 'h3' );
 		if ( ! empty( $settings['front_title'] ) ) {

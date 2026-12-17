@@ -2639,10 +2639,12 @@ class Timeline extends Posts_Base {
 				],
 			] );
 
-			if ( ! empty( $item['link']['url'] ) ) {
+			$card_href = ! empty( $item['link']['url'] ) ? landtech_extras_safe_href( $item['link']['url'] ) : '';
+
+			if ( '' !== $card_href ) {
 				$card_tag = 'a';
 
-				$this->add_render_attribute( $card_key, 'href', $item['link']['url'] );
+				$this->add_render_attribute( $card_key, 'href', $card_href );
 
 				if ( $item['link']['is_external'] ) {
 					$this->add_render_attribute( $card_key, 'target', '_blank' );

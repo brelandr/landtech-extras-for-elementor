@@ -1191,7 +1191,7 @@ class Calendar extends Extras_Widget {
 				'title' 	=> $event['title'],
 				'start' 	=> $event['start'],
 				'end' 		=> $event['end'],
-				'link'		=> ( '' !== $event['link']['url'] ) ? $event['link']['url'] : '',
+				'link'		=> ( '' !== $event['link']['url'] ) ? landtech_extras_safe_href( $event['link']['url'] ) : '',
 				'target' 	=> $event['link']['is_external'] ? '_blank' : '_self',
 				'rel'		=> ! empty( $event['link']['nofollow'] ) ? 'nofollow' : '',
 				'archive' 	=> false,

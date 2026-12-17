@@ -4,7 +4,7 @@ Contributors: brelandr
 Tags: elementor, pdf, accessibility, gallery, comparison-table
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 3.0.9
+Stable tag: 3.0.11
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -259,6 +259,12 @@ Before publishing a public GitHub mirror, verify any **Repository** or **Source*
 
 == Upgrade Notice ==
 
+= 3.0.11 =
+Security release. Lottie files no longer run expressions, SVG uploads and Inline SVG drop animation tags that can rewrite links, and widget links drop javascript: addresses. Thanks to kta1kri. Please update.
+
+= 3.0.10 =
+Team photos on a phone are shorter so the name and the next person stay in view. Flip Box and Recipe images keep their alt text. The news ticker can be paused.
+
 = 3.0.9 =
 Style controls for Icon Box, Timeline, cards, FAQ, Tabs, and Posts overlay text. Designs stay the same until you set a value. Also fixes Flip Box colors, Media Gallery lazy images, and testimonial dots.
 
@@ -299,6 +305,18 @@ Maintenance release: Elementor 4.3.x compatibility headers and Plugin Check fixe
 Recommended update: new Tabs and Table of Contents widgets, plus Search Form **Include only** category restrictions and shorter custom search result URLs. Re-save Search Form widgets after updating if you use hidden category filters.
 
 == Changelog ==
+
+= 3.0.11 =
+* Security: Lottie animations no longer run expressions stored in the animation file. Reported by kta1kri.
+* Security: SVG uploads and the Inline SVG widget remove SMIL animation tags and reject script URLs that hide the scheme with spaces or encoded characters. Reported by kta1kri.
+* Security: Heading, Text Divider, Table, Hotspots, Switcher, Gallery, Gallery Slider, Random Image, Inline SVG, Button Group, Timeline, Scroll Indicator, and Calendar links drop addresses that are not real URLs. Reported by kta1kri.
+* Fix: Flip Box and Recipe image width and height are escaped when printed.
+* Fix: The release package no longer includes the hidden Plugin Check ignore file.
+
+= 3.0.10 =
+* Fix: Team photos on screens 767px and narrower use a 3:2 crop so the name, bio, and the next card stay on the page. Circle and hexagon photos stay square.
+* Fix: Flip Box front images and Recipe photos use the editor alt, then the Media Library alt, and include width and height when the attachment has them.
+* Add: News ticker Pause button. Team, Social Share, Pricing Table, and Icon Box links that open a new tab say so for screen readers.
 
 = 3.0.9 =
 * Add: Icon Box Style tab — description font size, box background, hover background, border, radius, padding, and title and description spacing. Icon size stays on the Icon tab.

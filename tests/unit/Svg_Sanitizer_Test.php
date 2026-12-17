@@ -57,6 +57,26 @@ class Svg_Sanitizer_Test extends TestCase {
 		$this->assertStringContainsString( '<rect', strtolower( $clean ) );
 	}
 
+	public function test_strips_smil_set_and_script_scheme() {
+		$raw = '<svg xmlns="http://www.w3.org/2000/svg"><a href="#"><text>click</text><set attributeName="href" to="java&#9;script:alert(1)" begin="0s" fill="freeze"/></a></svg>';
+		$clean = $this->sanitize( $raw );
+
+		$this->assertIsString( $clean );
+		$this->assertStringNotContainsString( '<set', strtolower( $clean ) );
+		$this->assertStringNotContainsString( 'javascript', strtolower( $clean ) );
+		$this->assertStringContainsString( '<text', strtolower( $clean ) );
+	}
+
+	public function test_strips_tab_split_javascript_href() {
+		$raw = '<svg xmlns="http://www.w3.org/2000/svg"><a href="java&#9;script:alert(1)"><text>click</text></a></svg>';
+		$clean = $this->sanitize( $raw );
+
+		$this->assertIsString( $clean );
+		$this->assertStringNotContainsString( 'javascript', strtolower( $clean ) );
+		$this->assertStringNotContainsString( 'alert', strtolower( $clean ) );
+		$this->assertStringContainsString( '<text', strtolower( $clean ) );
+	}
+
 	public function test_keeps_plain_svg() {
 		$raw = '<svg xmlns="http://www.w3.org/2000/svg"><path d="M1 1" fill="#fff"/></svg>';
 		$clean = $this->sanitize( $raw );

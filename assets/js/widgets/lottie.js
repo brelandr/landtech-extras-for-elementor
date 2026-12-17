@@ -45,6 +45,9 @@
 			loop: !! this.config.loop && 'autoplay' === this.config.trigger,
 			autoplay: false,
 			path: this.config.src,
+			rendererSettings: {
+				runExpressions: false
+			}
 		} );
 
 		var self = this;

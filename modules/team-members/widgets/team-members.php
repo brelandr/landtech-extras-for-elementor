@@ -629,6 +629,7 @@ class Team_Members extends Extras_Widget {
 			}
 			echo '<li><a class="ltxe-team-card__social-link" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">';
 			echo '<span class="screen-reader-text">' . esc_html( $label ) . '</span>';
+			echo '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'landtech-extras-for-elementor' ) . '</span>';
 			if ( ! empty( $row['icon']['value'] ) ) {
 				Icons_Manager::render_icon( $row['icon'], array( 'aria-hidden' => 'true' ) );
 			} else {

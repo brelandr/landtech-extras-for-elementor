@@ -103,7 +103,12 @@
 			object: 1,
 			audio: 1,
 			video: 1,
-			link: 1
+			link: 1,
+			set: 1,
+			animate: 1,
+			animatetransform: 1,
+			animatemotion: 1,
+			mpath: 1
 		};
 
 		function localName( node ) {
