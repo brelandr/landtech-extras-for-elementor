@@ -2628,6 +2628,9 @@ class LandTechExtrasPlugin {
 	 */
 	private function includes() {
 
+		// Global link helper. Also loaded from the bootstrap; include_once keeps one definition.
+		landtech_extras_include( 'includes/safe-href.php' );
+
 		// Utils
 		landtech_extras_include( 'includes/utils.php' );
 		landtech_extras_include( 'includes/svg/landtech-extras-svg-sanitizer.php' );

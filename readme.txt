@@ -4,7 +4,7 @@ Contributors: brelandr
 Tags: elementor, pdf, accessibility, gallery, comparison-table
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 3.0.11
+Stable tag: 3.0.12
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -259,6 +259,9 @@ Before publishing a public GitHub mirror, verify any **Repository** or **Source*
 
 == Upgrade Notice ==
 
+= 3.0.12 =
+Critical fix. Pages with Button Group and other linked widgets no longer crash. Please update.
+
 = 3.0.11 =
 Security release. Lottie files no longer run expressions, SVG uploads and Inline SVG drop animation tags that can rewrite links, and widget links drop javascript: addresses. Thanks to kta1kri. Please update.
 
@@ -305,6 +308,9 @@ Maintenance release: Elementor 4.3.x compatibility headers and Plugin Check fixe
 Recommended update: new Tabs and Table of Contents widgets, plus Search Form **Include only** category restrictions and shorter custom search result URLs. Re-save Search Form widgets after updating if you use hidden category filters.
 
 == Changelog ==
+
+= 3.0.12 =
+* Fix: Button Group, Heading, Text Divider, Table, Hotspots, Switcher, Gallery, Gallery Slider, Random Image, Inline SVG, Timeline, Scroll Indicator, and Calendar render again. The link check is a global function, so those widgets no longer cause a critical error. javascript: links stay blocked.
 
 = 3.0.11 =
 * Security: Lottie animations no longer run expressions stored in the animation file. Reported by kta1kri.
