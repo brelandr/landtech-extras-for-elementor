@@ -4,7 +4,7 @@ Contributors: brelandr
 Tags: elementor, pdf, accessibility, gallery, comparison-table
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 3.0.12
+Stable tag: 3.0.13
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -259,11 +259,14 @@ Before publishing a public GitHub mirror, verify any **Repository** or **Source*
 
 == Upgrade Notice ==
 
+= 3.0.13 =
+Readme update: consolidated thank-you to security researcher kta1kri. If you are below 3.0.11, update for the security fixes listed under Security research.
+
 = 3.0.12 =
 Critical fix. Pages with Button Group and other linked widgets no longer crash. Please update.
 
 = 3.0.11 =
-Security release. Lottie files no longer run expressions, SVG uploads and Inline SVG drop animation tags that can rewrite links, and widget links drop javascript: addresses. Thanks to kta1kri. Please update.
+Security release. Lottie files no longer run expressions, SVG uploads and Inline SVG drop animation tags that can rewrite links, and widget links drop javascript: addresses. Please update.
 
 = 3.0.10 =
 Team photos on a phone are shorter so the name and the next person stay in view. Flip Box and Recipe images keep their alt text. The news ticker can be paused.
@@ -307,15 +310,20 @@ Maintenance release: Elementor 4.3.x compatibility headers and Plugin Check fixe
 = 2.5.2 =
 Recommended update: new Tabs and Table of Contents widgets, plus Search Form **Include only** category restrictions and shorter custom search result URLs. Re-save Search Form widgets after updating if you use hidden category filters.
 
+**Security research:** Thanks to kta1kri, an independent security researcher focused on coordinated vulnerability disclosure and security audits, for reporting Lottie expression execution, unsafe SVG and Inline SVG link rewriting, and javascript: addresses in widget links (addressed in 3.0.11), plus follow-up hardening in 3.0.12.
+
 == Changelog ==
+
+= 3.0.13 =
+* Documentation: Consolidated security researcher credit in readme (no functional changes since 3.0.12).
 
 = 3.0.12 =
 * Fix: Button Group, Heading, Text Divider, Table, Hotspots, Switcher, Gallery, Gallery Slider, Random Image, Inline SVG, Timeline, Scroll Indicator, and Calendar render again. The link check is a global function, so those widgets no longer cause a critical error. javascript: links stay blocked.
 
 = 3.0.11 =
-* Security: Lottie animations no longer run expressions stored in the animation file. Reported by kta1kri.
-* Security: SVG uploads and the Inline SVG widget remove SMIL animation tags and reject script URLs that hide the scheme with spaces or encoded characters. Reported by kta1kri.
-* Security: Heading, Text Divider, Table, Hotspots, Switcher, Gallery, Gallery Slider, Random Image, Inline SVG, Button Group, Timeline, Scroll Indicator, and Calendar links drop addresses that are not real URLs. Reported by kta1kri.
+* Security: Lottie animations no longer run expressions stored in the animation file.
+* Security: SVG uploads and the Inline SVG widget remove SMIL animation tags and reject script URLs that hide the scheme with spaces or encoded characters.
+* Security: Heading, Text Divider, Table, Hotspots, Switcher, Gallery, Gallery Slider, Random Image, Inline SVG, Button Group, Timeline, Scroll Indicator, and Calendar links drop addresses that are not real URLs.
 * Fix: Flip Box and Recipe image width and height are escaped when printed.
 * Fix: The release package no longer includes the hidden Plugin Check ignore file.
 
