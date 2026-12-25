@@ -105,7 +105,9 @@ The same sequence works for a Premium widget when Premium is active. One validat
 
 ## Validation notes
 
-These notes come from a 25 Dec 2026 staging run on extrasforelementor.com with WordPress 7.2, Elementor, the free plugin, Premium 4.1.8, and the official MCP Adapter 0.7.4. Cursor acted as the external MCP client over the default HTTP server.
+These notes come from 25 Dec 2026 staging runs on extrasforelementor.com with WordPress 7.2, Elementor, the free plugin, Premium 4.1.8, and the official MCP Adapter 0.7.4. Cursor acted as the external MCP client over the default HTTP server.
+
+The 3.0.14 lock, redaction, and audit changes were rechecked the same day after that build was installed on staging. MCP initialize returned HTTP 200. Discover listed all six LandTech agent abilities. `list-widgets` with `source=free` included `ltxe-gallery-filterable` and did not include core `heading`. The gallery schema included `all_label`. A draft page was created, the gallery was inserted, and `all_label` was updated to `Everything`. The page stayed a draft. A logged-out request for that draft returned 404. The audit option recorded the three successful writes. The retest draft and the temporary Application Password were removed afterward.
 
 Successful free-plugin result:
 
