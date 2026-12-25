@@ -14,7 +14,7 @@ This surface is off until an administrator turns on **Elementor Extras → Advan
 
 The free plugin still runs on WordPress 6.2. Older sites simply do not register these abilities.
 
-The Advanced tab status list reports whether the Abilities API is available, whether an MCP adapter is detected, and whether Agent abilities are on.
+The Advanced tab status list is the in-plugin copy of these notes. It reports whether the Abilities API is available, whether an MCP adapter is detected, whether Agent abilities are on, the draft-page write limits, the document lock, sensitive-setting handling, the write budget, the document size cap, and the audit log.
 
 ## Setup
 
@@ -84,7 +84,7 @@ Call `get-widget-schema` before writing. Use the control names from that schema.
 - An editor can create their own draft and can edit only documents they can already edit.
 - Sensitive setting keys are cleared in document reads and omitted from the writable schema. Reads use the widget control definitions, including labels such as “Webhook URL”. URLs with user-info credentials or nested secret query keys are cleared.
 - Successful writes fire `landtech_extras/agent_abilities/write` with user ID, ability name, document ID, and element ID.
-- A bounded audit log of the last 100 writes, including failures, is stored in `landtech_extras_agent_audit`. Administrators can read the latest entries on Elementor Extras → Advanced. Failed calls write at most 30 audit entries per user in the same 600-second window.
+- A bounded audit log of the last 100 writes, including failures, is stored in `landtech_extras_agent_audit`. Administrators can read the latest entries on Elementor Extras → Advanced. Failed calls write at most 30 audit entries per user in the same 600-second window. History starts with 3.0.14. Sites upgrading from an earlier release have no prior entries.
 - Successful writes are limited to 30 per user in a fixed 600-second window. The counter is incremented atomically. Failed or invalid calls do not consume that budget.
 - Document reads and writes refuse documents larger than 500000 bytes. The size is checked again after each mutation and before a document read is returned.
 

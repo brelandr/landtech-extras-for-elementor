@@ -135,6 +135,7 @@ rsync_excludes=(
 	--exclude='.DS_Store'
 	--exclude='.release'
 	--exclude='scripts/'
+	--exclude='docs/'
 	--exclude='wordpress-org-assets/'
 	--exclude='.plugin-check/'
 )

@@ -471,8 +471,12 @@ class Agent_Abilities {
 			$opted
 				? __( 'Agent abilities: on.', 'landtech-extras-for-elementor' )
 				: __( 'Agent abilities: off.', 'landtech-extras-for-elementor' ),
-			__( 'Writes stay on draft pages. These abilities cannot publish.', 'landtech-extras-for-elementor' ),
-			__( 'Each write takes a document lock before reading the page and holds it through save.', 'landtech-extras-for-elementor' ),
+			__( 'Writes go through Elementor document save and stay on draft pages. These abilities cannot publish.', 'landtech-extras-for-elementor' ),
+			__( 'Each write takes a document lock before reading the page and holds it through save. The modified time and any Elementor post lock are checked again immediately before save.', 'landtech-extras-for-elementor' ),
+			__( 'Sensitive settings are omitted from the writable schema and cleared in document reads, including labeled webhook fields and credential URLs.', 'landtech-extras-for-elementor' ),
+			__( 'Successful writes are limited to 30 per user in a fixed 600-second window. Failed calls do not consume that budget.', 'landtech-extras-for-elementor' ),
+			__( 'Document reads and writes refuse documents larger than 500000 bytes.', 'landtech-extras-for-elementor' ),
+			__( 'The audit log keeps the last 100 writes, including failures. History starts with this version. Sites upgrading from an earlier release have no prior entries.', 'landtech-extras-for-elementor' ),
 			__( 'An Editor Application Password can still publish through WordPress core. Use a user who cannot publish pages if the agent must not publish.', 'landtech-extras-for-elementor' ),
 			__( 'Sample prompt: Create a draft page using the LandTech filterable gallery.', 'landtech-extras-for-elementor' ),
 		);

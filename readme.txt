@@ -320,6 +320,7 @@ Recommended update: new Tabs and Table of Contents widgets, plus Search Form **I
 * Add: Optional agent abilities for listing LandTech widgets, reading a writable schema, creating a draft page, and inserting or updating those widgets. Off by default. Writes stay on draft pages and cannot publish.
 * Fix: Agent writes take an exclusive document lock before reading the element tree and hold it through save. The modified time and any Elementor post lock are checked again immediately before save.
 * Fix: Agent document reads redact sensitive controls using the widget control definitions, including labeled webhook fields, URL user-info credentials, and nested secret query keys.
+* Note: The agent ability audit log starts with this version. Sites upgrading from an earlier release have no prior history.
 
 = 3.0.13 =
 * Documentation: Consolidated security researcher credit in readme (no functional changes since 3.0.12).
