@@ -210,6 +210,10 @@ Yes. All free widgets and extensions work without Elementor Pro. Some widgets no
 
 Go to **Elementor → LandTech Extras** in your WordPress admin and uncheck any widgets or extensions you don't plan to use. This improves Elementor editor load time.
 
+= How do Agent abilities work? =
+
+On WordPress 6.9 or newer, an administrator can turn on **Elementor → LandTech Extras → Advanced → Agent abilities**. The setting is off by default. A connected MCP client can then list LandTech widgets, create a draft page, and insert or update those widgets. These abilities cannot publish. The plugin does not call an AI provider. Guide: [extrasforelementor.com/docs/agent-abilities](https://extrasforelementor.com/docs/agent-abilities/).
+
 = How do I get an API key for Google Maps? =
 
 Follow the [Google Maps API key guide](https://developers.google.com/maps/documentation/javascript/get-api-key) and enter your key under **Elementor → LandTech Extras → APIs**.
