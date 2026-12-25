@@ -528,6 +528,24 @@ class Settings extends Settings_Page {
 				'type'    => 'checkbox',
 				'default' => 'off',
 			],
+			[
+				'name'    => 'agent_abilities',
+				'label'   => __( 'Agent abilities', 'landtech-extras-for-elementor' ),
+				'desc'    => __( 'Lets a connected agent list LandTech widgets and edit draft Elementor pages. Off by default. Requires WordPress 6.9 or newer and an MCP adapter. Nothing is published automatically.', 'landtech-extras-for-elementor' ),
+				'type'    => 'radio',
+				'default' => 'no',
+				'options' => [
+					'yes' => __( 'Yes', 'landtech-extras-for-elementor' ),
+					'no'  => __( 'No', 'landtech-extras-for-elementor' ),
+				],
+			],
+			[
+				'name'      => 'agent_abilities_status',
+				'label'     => __( 'Agent abilities status', 'landtech-extras-for-elementor' ),
+				'desc'      => class_exists( '\LandTechExtras\Abilities\Agent_Abilities' ) ? \LandTechExtras\Abilities\Agent_Abilities::status_html() : '',
+				'type'      => 'html',
+				'no_desc_p' => true,
+			],
 		];
 
 		return $fields;

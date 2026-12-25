@@ -35,6 +35,7 @@ function landtech_extras_uninstall_current_site() {
 		'landtech_extras_version',
 		'landtech_extras_do_activation_redirect',
 		'_landtech_extras_was_activated_version',
+		'landtech_extras_agent_audit',
 		'ltxe_mailchimp_api_key',
 		'ltxe_openai_key',
 	);
@@ -52,10 +53,24 @@ function landtech_extras_uninstall_current_site() {
 		'ltxe_search_',
 		'ltxe_vimeo_thumb_',
 		'landtech_extras_instagram_posts_',
+		'landtech_extras_agent_writes_',
+		'landtech_extras_agent_doc_',
 	);
 
 	foreach ( $prefixes as $prefix ) {
 		landtech_extras_uninstall_delete_transient_prefix( $prefix );
+	}
+
+	$option_prefixes = array(
+		'landtech_extras_agent_doc_',
+		'landtech_extras_agent_writes_start_',
+		'landtech_extras_agent_writes_count_',
+		'landtech_extras_agent_afail_start_',
+		'landtech_extras_agent_afail_count_',
+	);
+
+	foreach ( $option_prefixes as $prefix ) {
+		landtech_extras_uninstall_delete_option_prefix( $prefix );
 	}
 
 	delete_metadata( 'user', 0, 'ltxe_gf_upsell_dismissed', '', true );
@@ -80,6 +95,26 @@ function landtech_extras_uninstall_delete_transient_prefix( $prefix ) {
 			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
 			$like_value,
 			$like_timeout
+		)
+	);
+}
+
+/**
+ * Delete options whose names start with a plugin prefix.
+ *
+ * @param string $prefix Option name prefix.
+ * @return void
+ */
+function landtech_extras_uninstall_delete_option_prefix( $prefix ) {
+	global $wpdb;
+
+	$like = $wpdb->esc_like( $prefix ) . '%';
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Targeted cleanup of this plugin's options during uninstall.
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
+			$like
 		)
 	);
 }

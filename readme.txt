@@ -4,7 +4,7 @@ Contributors: brelandr
 Tags: elementor, pdf, accessibility, gallery, comparison-table
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 3.0.13
+Stable tag: 3.0.14
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -18,6 +18,8 @@ Free Elementor widgets for PDF embed, comparison tables, FAQ and recipe schema, 
 LandTech Extras for Elementor is a complete, actively maintained Elementor addon. If you built pages with the original Elementor Extras (by Namogo) and lost access to those widgets, this is the drop-in replacement — existing templates using slugs like `ee-calendar`, `posts-extra`, and `ee-gallery` keep working after you switch.
 
 **Everything listed below is free.** Optional API keys (Google Maps, Snazzy Maps, Instagram) live under Elementor Extras → APIs. Full documentation: [extrasforelementor.com/docs](https://extrasforelementor.com/docs/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=3.0.7).
+
+**Optional agent abilities.** On WordPress 6.9 or newer, an administrator can turn on Elementor Extras → Advanced → Agent abilities. A connected MCP client can then list LandTech widgets, create a draft page, and insert or update those widgets. The setting is off by default. Nothing is published automatically, and this plugin does not call an AI provider.
 
 **[Try it instantly — no install required →](https://playground.wordpress.net/?blueprint-url=https://plugins.svn.wordpress.org/landtech-extras-for-elementor/assets/blueprints/blueprint.json)**
 The WordPress Playground blueprint installs Elementor and this plugin, seeds demo content, and builds a live demo page per widget. Log in as admin / password to explore.
@@ -313,6 +315,11 @@ Recommended update: new Tabs and Table of Contents widgets, plus Search Form **I
 **Security research:** Thanks to kta1kri, an independent security researcher focused on coordinated vulnerability disclosure and security audits, for reporting Lottie expression execution, unsafe SVG and Inline SVG link rewriting, and javascript: addresses in widget links (addressed in 3.0.11), plus follow-up hardening in 3.0.12.
 
 == Changelog ==
+
+= 3.0.14 =
+* Add: Optional agent abilities for listing LandTech widgets, reading a writable schema, creating a draft page, and inserting or updating those widgets. Off by default. Writes stay on draft pages and cannot publish.
+* Fix: Agent writes take an exclusive document lock before reading the element tree and hold it through save. The modified time and any Elementor post lock are checked again immediately before save.
+* Fix: Agent document reads redact sensitive controls using the widget control definitions, including labeled webhook fields, URL user-info credentials, and nested secret query keys.
 
 = 3.0.13 =
 * Documentation: Consolidated security researcher credit in readme (no functional changes since 3.0.12).
