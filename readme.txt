@@ -4,7 +4,7 @@ Contributors: brelandr
 Tags: elementor, pdf, accessibility, gallery, comparison-table
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 3.0.14
+Stable tag: 3.0.18
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -20,6 +20,10 @@ LandTech Extras for Elementor is a complete, actively maintained Elementor addon
 **Everything listed below is free.** Optional API keys (Google Maps, Snazzy Maps, Instagram) live under Elementor Extras → APIs. Full documentation: [extrasforelementor.com/docs](https://extrasforelementor.com/docs/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=3.0.7).
 
 **Optional agent abilities.** On WordPress 6.9 or newer, an administrator can turn on Elementor Extras → Advanced → Agent abilities. A connected MCP client can then list LandTech widgets, create a draft page, and insert or update those widgets. The setting is off by default. Nothing is published automatically, and this plugin does not call an AI provider.
+
+**Content Cloner.** Enable post types under **Elementor Extras → Content Cloner**, then choose **Clone** from the content list or the standard editor. Clones are drafts, reuse media, and leave the original untouched.
+
+**WooCommerce Product Parts.** With WooCommerce active, use free Elementor widgets for the product title, price, rating, image, short description, full description, add-to-cart form and product tabs. Product Tabs can be renamed, styled, collapsed into a mobile accordion and deep-linked. Product-aware display conditions cover sale, stock, product type and product categories. Build the whole single-product template without another WooCommerce widget plugin.
 
 **[Try it instantly — no install required →](https://playground.wordpress.net/?blueprint-url=https://plugins.svn.wordpress.org/landtech-extras-for-elementor/assets/blueprints/blueprint.json)**
 The WordPress Playground blueprint installs Elementor and this plugin, seeds demo content, and builds a live demo page per widget. Log in as admin / password to explore.
@@ -62,6 +66,8 @@ Find widgets in the Elementor panel under the **LandTech Extras for Elementor** 
 **Widgets:** Age Gate (`ee-age-gate`), Animated Headline (`ltxe-animated-headline`), Audio Player (`ee-audio-player`), Back to Top (`ltxe-back-to-top`), Breadcrumbs (`ee-breadcrumbs`, optional **BreadcrumbList** JSON-LD when **Structured data** is enabled), Buttons / Button Group (`button-group`), Calendar (`ee-calendar`), Circle Progress (`circle-progress`), Comparison Table (`ltxe-comparison-table`), Cookie Consent (`ltxe-cookie-consent`), Countdown (`ltxe-countdown`), Dark Mode Toggle (`ltxe-dark-mode`), Devices (`devices-extended`), FAQ Accordion (`ltxe-faq`), FAQ Schema (`ee-faq-schema`), Filterable Gallery (`ltxe-gallery-filterable`), Flip Box (`ltxe-flip-box`), Form Styler (`ltxe-cf7-styler`, `ltxe-wpforms-styler`), Gallery (`gallery-extra`), Gallery Slider (`gallery-slider`), Google Map (`ee-google-map`), Heading Extra (`heading-extended`), Hotspots (`hotspots`), HTML5 Video Player (`html5-video`), Icon Box (`ltxe-icon-box`), Image Accordion (`ltxe-image-accordion`), Image Comparison (`image-comparison`), Image Scroller (`ltxe-image-scroller`), Inline SVG (`ee-inline-svg`), Interactive Card (`ltxe-interactive-card`), Logo Carousel (`ltxe-logo-carousel`), Lottie (`ee-lottie`), Media Gallery (`ltxe-media-gallery`), Call to Action (`ltxe-cta`), News Ticker (`ltxe-news-ticker`), Newsletter Signup (`ltxe-newsletter-signup`), Number Counter (`ltxe-number-counter`), Offcanvas (`ee-offcanvas`), One Page Nav (`ltxe-one-page-nav`), PDF Embed (`ltxe-pdf-embed`), Popup (`ee-popup`), Post Carousel (a skin of `posts-extra`), Posts Extra / Portfolio / Carousel layouts (`posts-extra`), Pricing Table (`ltxe-pricing-table`), Pricing Toggle (`ltxe-pricing-toggle`), Progress Bar (`ltxe-progress-bar`), Random Image (`ee-random-image`), Reading Progress (`ltxe-reading-progress`), Recipe (`ltxe-recipe`), Scroll Indicator (`ee-scroll-indicator`), Search Form (`ee-search-form`), Slide Menu (`ee-slide-menu`), Social Share (`ltxe-social-share`), Star Rating (`ltxe-star-rating`), Sticky Wrapper (`ltxe-sticky-wrapper`), Switcher (`ee-switcher`), Table (`table`), Table of Contents (`ee-table-of-contents`), Tabs (`ee-tabs`), Tags Cloud Sphere (`ltxe-tags-cloud-sphere`), Team Members (`ltxe-team-members`), Testimonials (`ltxe-testimonials`), Text Divider (`text-divider`), Timeline (`timeline`), Toggle Element (`ee-toggle-element`), Unfold (`unfold`), Video Playlist (`ltxe-video-playlist`), Weather (`ltxe-weather`), World Clock (`ltxe-world-clock`).
 
 **Editor extensions** (Advanced tab on Elementor elements): Display Conditions (free: time, day, URL/query vars including UTM presets, cookie, business hours; WooCommerce purchase history and membership rules ship in the separate **LandTech Extras Premium** add-on), Parallax Background, Parallax Elements, Portfolio Parallax, Shape Dividers (section/container Layout tab), Sticky Elements, Tooltips.
+
+**Content Cloner (admin tool):** clone posts, pages, WooCommerce products (including variations), and enabled custom post types as drafts from **Elementor Extras → Content Cloner**.
 
 Disable unused widgets under **Elementor → LandTech Extras → Widgets** to speed up the editor.
 
@@ -214,6 +220,10 @@ Go to **Elementor → LandTech Extras** in your WordPress admin and uncheck any 
 
 On WordPress 6.9 or newer, an administrator can turn on **Elementor → LandTech Extras → Advanced → Agent abilities**. The setting is off by default. A connected MCP client can then list LandTech widgets, create a draft page, and insert or update those widgets. These abilities cannot publish. The plugin does not call an AI provider. Guide: [extrasforelementor.com/docs/agent-abilities](https://extrasforelementor.com/docs/agent-abilities/).
 
+= How do I duplicate a post or page? =
+
+Enable its post type under **Elementor Extras → Content Cloner**, then click **Clone** on the content list or in the standard editor. The copy is a draft and the original is not changed. WooCommerce products include their variations; stock, sales/reviews, edit locks, caches, and SEO canonical/redirect values are not copied. Relationship fields and links inside content still point to the original until edited.
+
 = How do I get an API key for Google Maps? =
 
 Follow the [Google Maps API key guide](https://developers.google.com/maps/documentation/javascript/get-api-key) and enter your key under **Elementor → LandTech Extras → APIs**.
@@ -264,6 +274,18 @@ From the plugin root, after **`npm install`**, run **`npm run build:assets`** to
 Before publishing a public GitHub mirror, verify any **Repository** or **Source** URL in this readme returns HTTP 200 (WordPress.org reviewers check linked URLs).
 
 == Upgrade Notice ==
+
+= 3.0.18 =
+Adds the free Content Cloner plus free WooCommerce product parts and configurable Product Tabs. Please update.
+
+= 3.0.17 =
+Security hardening for popup links, ACF field parsing, SVG leftovers, newsletter rate limits, and agent write budgets. Please update.
+
+= 3.0.16 =
+Security hardening: ACF field parsing, SVG leftovers, newsletter rate limits, and agent write budgets. Please update.
+
+= 3.0.15 =
+Security release. Popup iframe, map, image, and URL popups drop javascript: addresses. Please update.
 
 = 3.0.13 =
 Readme update: consolidated thank-you to security researcher kta1kri. If you are below 3.0.11, update for the security fixes listed under Security research.
@@ -316,9 +338,33 @@ Maintenance release: Elementor 4.3.x compatibility headers and Plugin Check fixe
 = 2.5.2 =
 Recommended update: new Tabs and Table of Contents widgets, plus Search Form **Include only** category restrictions and shorter custom search result URLs. Re-save Search Form widgets after updating if you use hidden category filters.
 
-**Security research:** Thanks to kta1kri, an independent security researcher focused on coordinated vulnerability disclosure and security audits, for reporting Lottie expression execution, unsafe SVG and Inline SVG link rewriting, and javascript: addresses in widget links (addressed in 3.0.11), plus follow-up hardening in 3.0.12.
+== Security research ==
+
+Thanks to kta1kri, an independent security researcher focused on coordinated vulnerability disclosure and security audits, for reporting Lottie expression execution, unsafe SVG and Inline SVG link rewriting, and javascript: addresses in widget links (addressed in 3.0.11), plus follow-up hardening in 3.0.12.
 
 == Changelog ==
+
+= 3.0.18 =
+* Add: Content Cloner — clone posts, pages, WooCommerce products (including variations), and enabled custom post types from the content list or standard editor. Clones are drafts, reuse media, and leave the original unchanged.
+* Add: Content Cloner settings under Elementor → LandTech Extras for enabled post types and the copy title suffix. Elements, terms, featured image, Elementor data, and ordinary meta are copied; locks, caches, comments, revisions, transactional values, and SEO canonical/redirect pointers are excluded.
+* Add: Content Cloner hooks for add-ons, including duplicate arguments, copied-meta decisions, and before/after clone actions.
+* Add: Free WooCommerce Product Parts module — Product Title, Price, Rating, Image, Short Description, Description and Add to Cart widgets using native WooCommerce templates. Product Tabs includes visibility, labels, icons, orientation, styling, mobile accordion and URL deep linking.
+* Add: WooCommerce display conditions for Product State (sale, featured, stock, purchasable, virtual, downloadable), Product Type and Product Category.
+* Fix: Product Description and Product Tabs show the current product content on Elementor demo and template pages.
+* Fix: Product Image gallery thumbnails stay in a row outside the WooCommerce product wrapper, and the sale badge meets contrast.
+
+= 3.0.17 =
+* Security: Ships the 3.0.15 and 3.0.16 hardening after 3.0.14. Popup destinations must be http or https, ACF field posts unserialize with allowed_classes disabled, SVG leftovers are stripped, newsletter subscribe is rate-limited, and agent write budgets increment before the write.
+
+= 3.0.16 =
+* Security: ACF query control unserializes field posts with allowed_classes disabled.
+* Security: SVG and Inline SVG drop animateColor, discard, xml:base, and CSS url() values.
+* Security: Newsletter subscribe is limited to 5 requests per IP per minute.
+* Security: Agent write budgets increment before the write so parallel requests cannot exceed the cap.
+* Security: Popup video, map, image, and URL destinations must be http or https after the shared link sanitizer.
+
+= 3.0.15 =
+* Security: Popup iframe, map, image, and remote URL values are passed through the same link sanitizer as the other widgets, so javascript: addresses are not written to the trigger or lightbox.
 
 = 3.0.14 =
 * Add: Optional agent abilities for listing LandTech widgets, reading a writable schema, creating a draft page, and inserting or updating those widgets. Off by default. Writes stay on draft pages and cannot publish.

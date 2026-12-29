@@ -18,6 +18,22 @@
 	transform-style: preserve-3d;
 }
 .ltxe-icard--float:hover { box-shadow: 0 22px 40px rgba(15,23,42,.16); transform: translateY(-6px); }
+.ltxe-icard__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	margin-bottom: 1rem;
+	border-radius: 14px;
+	background: rgba(16,79,97,.08);
+	color: #104f61;
+	font-size: 28px;
+	line-height: 1;
+	flex: 0 0 auto;
+}
+.ltxe-icard__icon svg { width: 1em; height: 1em; fill: currentColor; }
+.ltxe-icard__icon i { font-size: 1em; }
 .ltxe-icard__title { margin: 0 0 .5rem; font-size: 1.35rem; }
 .ltxe-icard__sub { margin: 0 0 .25rem; color: #6366f1; font-weight: 600; }
 .ltxe-icard__desc { margin: 0 0 1rem; color: #475569; }

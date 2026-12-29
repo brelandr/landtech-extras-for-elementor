@@ -425,7 +425,14 @@ if ( ! function_exists( 'esc_url_raw' ) ) {
 	 * @return string
 	 */
 	function esc_url_raw( $url ) {
-		return filter_var( (string) $url, FILTER_SANITIZE_URL );
+		$url   = html_entity_decode( trim( (string) $url ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$probe = strtolower( (string) preg_replace( '/\s+/', '', $url ) );
+		if ( preg_match( '#^(javascript|data|vbscript):#', $probe ) ) {
+			return '';
+		}
+		$clean = filter_var( $url, FILTER_SANITIZE_URL );
+
+		return is_string( $clean ) ? $clean : '';
 	}
 }
 

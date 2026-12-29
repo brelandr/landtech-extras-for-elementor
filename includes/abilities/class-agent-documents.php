@@ -29,7 +29,7 @@ class Agent_Documents {
 	const WRITE_WINDOW       = 600;
 	const AUDIT_LIMIT        = 100;
 	const AUDIT_FAIL_LIMIT   = 30;
-	const LOCK_TTL           = 30;
+	const LOCK_TTL           = 120;
 
 	/**
 	 * Lock tokens held by this request, keyed by document ID.
@@ -114,6 +114,7 @@ class Agent_Documents {
 		);
 
 		if ( is_wp_error( $post_id ) ) {
+			self::refund_write_budget();
 			self::audit( 'landtech-extras/create-draft-page', 0, '', 'save_failed' );
 			return $post_id;
 		}
@@ -128,6 +129,7 @@ class Agent_Documents {
 		$locked = self::acquire_document_lock( $post_id );
 		if ( is_wp_error( $locked ) ) {
 			wp_delete_post( $post_id, true );
+			self::refund_write_budget();
 			self::audit( 'landtech-extras/create-draft-page', $post_id, '', $locked->get_error_code() );
 			return $locked;
 		}
@@ -136,6 +138,7 @@ class Agent_Documents {
 		self::release_document_lock( $post_id );
 		if ( is_wp_error( $saved ) ) {
 			wp_delete_post( $post_id, true );
+			self::refund_write_budget();
 			self::audit( 'landtech-extras/create-draft-page', $post_id, '', $saved->get_error_code() );
 			return $saved;
 		}
@@ -169,18 +172,23 @@ class Agent_Documents {
 
 		$document = self::get_editable_document( $document_id );
 		if ( is_wp_error( $document ) ) {
+			self::refund_write_budget();
 			self::audit( 'landtech-extras/insert-widget', (int) $document_id, '', $document->get_error_code() );
 			return $document;
 		}
 
 		$locked = self::acquire_document_lock( (int) $document_id );
 		if ( is_wp_error( $locked ) ) {
+			self::refund_write_budget();
 			self::audit( 'landtech-extras/insert-widget', (int) $document_id, '', $locked->get_error_code() );
 			return $locked;
 		}
 
 		$result = self::insert_widget_locked( (int) $document_id, $widget_name, $settings, (string) $container_id );
 		self::release_document_lock( (int) $document_id );
+		if ( is_wp_error( $result ) ) {
+			self::refund_write_budget();
+		}
 		return $result;
 	}
 
@@ -279,18 +287,23 @@ class Agent_Documents {
 
 		$document = self::get_editable_document( $document_id );
 		if ( is_wp_error( $document ) ) {
+			self::refund_write_budget();
 			self::audit( 'landtech-extras/update-widget-settings', (int) $document_id, (string) $element_id, $document->get_error_code() );
 			return $document;
 		}
 
 		$locked = self::acquire_document_lock( (int) $document_id );
 		if ( is_wp_error( $locked ) ) {
+			self::refund_write_budget();
 			self::audit( 'landtech-extras/update-widget-settings', (int) $document_id, (string) $element_id, $locked->get_error_code() );
 			return $locked;
 		}
 
 		$result = self::update_widget_settings_locked( (int) $document_id, $element_id, $settings );
 		self::release_document_lock( (int) $document_id );
+		if ( is_wp_error( $result ) ) {
+			self::refund_write_budget();
+		}
 		return $result;
 	}
 
@@ -1110,8 +1123,8 @@ class Agent_Documents {
 	 * @return true|\WP_Error
 	 */
 	private static function check_write_budget() {
-		$window = self::write_window();
-		if ( $window['count'] >= self::WRITE_LIMIT ) {
+		$count = self::increment_budget( 'landtech_extras_agent_writes_' );
+		if ( $count > self::WRITE_LIMIT ) {
 			return new \WP_Error(
 				'landtech_extras_ability_rate_limited',
 				__( 'Too many agent writes. Try again later.', 'landtech-extras-for-elementor' ),
@@ -1125,10 +1138,24 @@ class Agent_Documents {
 	/**
 	 * Record one successful write in the current fixed window.
 	 *
+	 * The budget is consumed in {@see self::check_write_budget()} so parallel
+	 * requests cannot both pass a stale read.
+	 *
 	 * @return void
 	 */
-	private static function record_write() {
-		self::increment_budget( 'landtech_extras_agent_writes_' );
+	private static function record_write() {}
+
+	/**
+	 * Return a reserved write slot after a failed mutation.
+	 *
+	 * @return void
+	 */
+	private static function refund_write_budget() {
+		$key   = 'landtech_extras_agent_writes_count_' . get_current_user_id();
+		$count = (int) get_option( $key, 0 );
+		if ( $count > 0 ) {
+			update_option( $key, (string) ( $count - 1 ), false );
+		}
 	}
 
 	/**

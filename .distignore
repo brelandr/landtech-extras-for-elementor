@@ -14,6 +14,9 @@ node_modules/
 phpcs.xml
 phpcs.xml.dist
 phpcs.security.xml
+phpstan.neon
+phpstan.neon.dist
+phpstan-baseline.neon
 composer.json
 composer.lock
 package.json

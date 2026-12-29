@@ -878,6 +878,13 @@ class LandTechExtrasPlugin {
 			true
 		);
 
+		wp_register_style(
+			'landtech-extras-woo-product-parts',
+			plugins_url( '/assets/css/woo-product-parts.css', LANDTECH_EXTRAS__FILE__ ),
+			[],
+			LANDTECH_EXTRAS_VERSION
+		);
+
 		wp_register_script(
 			'landtech-extras-gallery',
 			plugins_url( '/assets/js/widgets/gallery.js', LANDTECH_EXTRAS__FILE__ ),
@@ -1830,6 +1837,8 @@ class LandTechExtrasPlugin {
 				'ee-offcanvas'                  => array( 'landtech-extras-offcanvas-widget', 'landtech-extras-slidebars', 'landtech-extras-jquery-resize' ),
 				'ee-popup'                      => array( 'landtech-extras-popup-lightbox', 'landtech-extras-glightbox', 'landtech-extras-popup' ),
 				'ee-tabs'                       => array( 'landtech-extras-tabs' ),
+				'ee-woo-product-tabs'           => array( 'landtech-extras-tabs' ),
+				'ee-woo-product-tabs-studio'    => array( 'landtech-extras-tabs' ),
 				'gallery-extra'                 => array( 'landtech-extras-gallery-extra', 'landtech-extras-gallery', 'landtech-extras-glightbox', 'landtech-extras-tilt', 'landtech-extras-parallax-gallery', 'landtech-extras-jquery-resize', 'landtech-extras-isotope' ),
 				'gallery-slider'                => array( 'landtech-extras-gallery-slider' ),
 				'ee-inline-svg'                 => array( 'landtech-extras-inline-svg' ),
@@ -1904,6 +1913,15 @@ class LandTechExtrasPlugin {
 			$style_map = array(
 				'ee-calendar'           => array( 'landtech-extras-schedule-x-theme' ),
 				'ee-tabs'               => array( 'landtech-extras-tabs' ),
+				'ee-woo-product-tabs'   => array( 'landtech-extras-tabs', 'landtech-extras-woo-product-parts' ),
+				'ee-woo-product-tabs-studio' => array( 'landtech-extras-tabs', 'landtech-extras-woo-product-parts' ),
+				'ltxe-product-title'    => array( 'landtech-extras-woo-product-parts' ),
+				'ltxe-product-price'    => array( 'landtech-extras-woo-product-parts' ),
+				'ltxe-product-rating'   => array( 'landtech-extras-woo-product-parts' ),
+				'ltxe-product-image'    => array( 'landtech-extras-woo-product-parts' ),
+				'ltxe-product-short-description' => array( 'landtech-extras-woo-product-parts' ),
+				'ltxe-product-description' => array( 'landtech-extras-woo-product-parts' ),
+				'ltxe-product-add-to-cart' => array( 'landtech-extras-woo-product-parts' ),
 				'ltxe-progress-bar'     => array( 'landtech-extras-progress-bar' ),
 				'ltxe-countdown'        => array( 'landtech-extras-countdown' ),
 				'ltxe-reading-progress' => array( 'landtech-extras-reading-progress' ),
@@ -2827,4 +2845,3 @@ if ( ! defined( 'LANDTECH_EXTRAS_TESTS' ) ) {
 	// In tests we run the instance manually.
 	LandTechExtrasPlugin::instance();
 }
-

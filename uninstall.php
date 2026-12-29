@@ -36,6 +36,7 @@ function landtech_extras_uninstall_current_site() {
 		'landtech_extras_do_activation_redirect',
 		'_landtech_extras_was_activated_version',
 		'landtech_extras_agent_audit',
+		'landtech_extras_content_cloner_settings',
 		'ltxe_mailchimp_api_key',
 		'ltxe_openai_key',
 	);

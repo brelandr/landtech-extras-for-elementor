@@ -2371,22 +2371,29 @@ class Popup extends Extras_Widget {
 		$settings = $this->get_settings_for_display();
 
 		$has_inline_trigger = 'click' === $settings['popup_trigger'] && 'text' == $settings['popup_click_target'];
-		$content_link = '#ltxe_popup__trigger-' . $this->get_id();
+		$fallback_href      = '#ltxe_popup__trigger-' . $this->get_id();
+		$content_link       = $fallback_href;
 
 		if ( 'iframe' === $settings['popup_type'] ) {
 
-			if ( 'video' === $settings['popup_iframe_type'] )
-				$content_link = $settings['popup_video_url'];
+			if ( 'video' === $settings['popup_iframe_type'] ) {
+				$safe_video   = $this->safe_http_href( isset( $settings['popup_video_url'] ) ? (string) $settings['popup_video_url'] : '' );
+				$content_link = '' !== $safe_video ? $safe_video : $fallback_href;
+			}
 
-			if ( 'map' === $settings['popup_iframe_type'] )
-				$content_link = $settings['popup_map_url'];
+			if ( 'map' === $settings['popup_iframe_type'] ) {
+				$safe_map     = $this->safe_http_href( isset( $settings['popup_map_url'] ) ? (string) $settings['popup_map_url'] : '' );
+				$content_link = '' !== $safe_map ? $safe_map : $fallback_href;
+			}
 		}
 
 		if ( 'image' === $settings['popup_type'] && ! empty( $settings['popup_image']['url'] ) ) {
 
 			$image_url = Group_Control_Image_Size::get_attachment_image_src( $settings['popup_image']['id'], 'popup_image', $settings );
+			$raw_image = $image_url ? $image_url : $settings['popup_image']['url'];
+			$safe_image = $this->safe_http_href( (string) $raw_image );
 
-			$content_link =  $image_url ? $image_url : $settings['popup_image']['url'];
+			$content_link = '' !== $safe_image ? $safe_image : $fallback_href;
 
 			$this->add_render_attribute( 'popup-trigger', [
 				'data-elementor-open-lightbox' => 'no',
@@ -2435,8 +2442,11 @@ class Popup extends Extras_Widget {
 			$this->add_render_attribute( 'popup-content', 'class', 'mfp-with-anim' );
 		}
 
-		if ( 'url' === $settings['popup_type'] && '' !== $settings['popup_url']['url'] ) {
-			$this->add_render_attribute( 'popup-content', 'data-ee-popup-url', $settings['popup_url']['url'] );
+		if ( 'url' === $settings['popup_type'] && ! empty( $settings['popup_url']['url'] ) ) {
+			$safe_popup_url = $this->safe_http_href( (string) $settings['popup_url']['url'] );
+			if ( '' !== $safe_popup_url ) {
+				$this->add_render_attribute( 'popup-content', 'data-ee-popup-url', $safe_popup_url );
+			}
 		}
 
 		?><div <?php $this->print_render_attribute_string( 'popup' ) ; ?>><?php
@@ -2558,4 +2568,22 @@ class Popup extends Extras_Widget {
 	 * @return void
 	 */
 	public function content_template() {}
+
+	/**
+	 * Allow only http(s) popup destinations after the shared href sanitizer.
+	 *
+	 * @param string $url Raw URL.
+	 * @return string
+	 */
+	private function safe_http_href( $url ) {
+		$safe = landtech_extras_safe_href( (string) $url );
+		if ( '' === $safe ) {
+			return '';
+		}
+		if ( ! preg_match( '#^https?://#i', $safe ) ) {
+			return '';
+		}
+
+		return $safe;
+	}
 }

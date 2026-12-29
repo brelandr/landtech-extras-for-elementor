@@ -82,7 +82,15 @@
 	}
 
 	$( window ).on( 'elementor/frontend/init', function () {
-		elementorFrontend.hooks.addAction( 'frontend/element_ready/ee-tabs.default', initTabs );
+		var widgets = [
+			'ee-tabs',
+			'ee-woo-product-tabs',
+			'ee-woo-product-tabs-studio'
+		];
+
+		$.each( widgets, function ( _, widget ) {
+			elementorFrontend.hooks.addAction( 'frontend/element_ready/' + widget + '.default', initTabs );
+		} );
 	} );
 
 	$( function () {

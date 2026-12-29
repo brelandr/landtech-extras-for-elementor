@@ -30,6 +30,8 @@ class Landtech_Extras_Svg_Sanitizer {
 		'animate',
 		'animatetransform',
 		'animatemotion',
+		'animatecolor',
+		'discard',
 		'mpath',
 	);
 
@@ -321,6 +323,14 @@ class Landtech_Extras_Svg_Sanitizer {
 
 		if ( 'href' === $local || in_array( $name_lower, array( 'href', 'xlink:href' ), true ) ) {
 			return $this->is_unsafe_url_value( $value );
+		}
+
+		if ( 'base' === $local || 'xml:base' === $name_lower ) {
+			return true;
+		}
+
+		if ( false !== stripos( $value, 'url(' ) ) {
+			return true;
 		}
 
 		if ( $this->contains_script_payload( $value ) ) {

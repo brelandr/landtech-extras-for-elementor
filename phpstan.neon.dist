@@ -1,0 +1,24 @@
+includes:
+	- phpstan-baseline.neon
+
+parameters:
+	level: 5
+	phpVersion: 70400
+	paths:
+		- landtech-extras.php
+		- includes
+		- modules
+		- admin
+		- base
+		- core
+		- extensions
+	excludePaths:
+		- vendor
+		- node_modules
+		- tests
+		- e2e
+	bootstrapFiles:
+		- vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+		- tests/phpstan-bootstrap.php
+		- tests/phpstan-elementor-stubs.php
+	treatPhpDocTypesAsCertain: false

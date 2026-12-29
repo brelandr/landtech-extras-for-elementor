@@ -108,6 +108,8 @@
 			animate: 1,
 			animatetransform: 1,
 			animatemotion: 1,
+			animatecolor: 1,
+			discard: 1,
 			mpath: 1
 		};
 
@@ -158,6 +160,22 @@
 					continue;
 				}
 				if ( 'href' === name && ! hrefIsFragment( value ) ) {
+					if ( ns ) {
+						node.removeAttributeNS( ns, attr.localName || name );
+					} else {
+						node.removeAttribute( attr.name );
+					}
+					continue;
+				}
+				if ( 'base' === name || 'xml:base' === String( attr.name || '' ).toLowerCase() ) {
+					if ( ns ) {
+						node.removeAttributeNS( ns, attr.localName || name );
+					} else {
+						node.removeAttribute( attr.name );
+					}
+					continue;
+				}
+				if ( String( value ).toLowerCase().indexOf( 'url(' ) !== -1 ) {
 					if ( ns ) {
 						node.removeAttributeNS( ns, attr.localName || name );
 					} else {

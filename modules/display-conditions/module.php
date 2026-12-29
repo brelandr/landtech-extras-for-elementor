@@ -82,9 +82,10 @@ class Module extends Module_Base {
 	const EDD_GROUP 		= 'edd';
 	const VAR_GROUP 		= 'var';
 	const MISC_GROUP 		= 'misc';
+	const WOO_GROUP 		= 'woocommerce';
 
 	public function get_groups() {
-		return [
+		$groups = [
 			self::VISITOR_GROUP => [
 				'label' => __( 'Visitor', 'landtech-extras-for-elementor' ),
 			],
@@ -110,6 +111,14 @@ class Module extends Module_Base {
 				'label' => __( 'Misc', 'landtech-extras-for-elementor' ),
 			],
 		];
+
+		if ( class_exists( '\WooCommerce', false ) ) {
+			$groups[ self::WOO_GROUP ] = [
+				'label' => __( 'WooCommerce', 'landtech-extras-for-elementor' ),
+			];
+		}
+
+		return $groups;
 	}
 
 	/**
@@ -188,6 +197,11 @@ class Module extends Module_Base {
 
 			// Misc
 			'shortcode',
+
+			// WooCommerce product context
+			'woo_product_state',
+			'woo_product_type',
+			'woo_product_category',
 		];
 
 		foreach ( $available_conditions as $condition_name ) {
@@ -200,6 +214,24 @@ class Module extends Module_Base {
 				if ( $class_name::is_supported() ) {
 					$this->_conditions[ $condition_name ] = $class_name::instance();
 				}
+			}
+		}
+
+		// Woo condition keys use underscores, while these class names are camel case.
+		// The generic loader keeps the underscore, so PHP never matches WooProductState.
+		$woo_condition_classes = array(
+			'woo_product_state'    => __NAMESPACE__ . '\\Conditions\\WooProductState',
+			'woo_product_type'     => __NAMESPACE__ . '\\Conditions\\WooProductType',
+			'woo_product_category' => __NAMESPACE__ . '\\Conditions\\WooProductCategory',
+		);
+
+		foreach ( $woo_condition_classes as $woo_slug => $woo_class ) {
+			if ( isset( $this->_conditions[ $woo_slug ] ) ) {
+				continue;
+			}
+
+			if ( class_exists( $woo_class ) && $woo_class::is_supported() ) {
+				$this->_conditions[ $woo_slug ] = $woo_class::instance();
 			}
 		}
 

@@ -3,19 +3,19 @@
 # COMPONENT         VALUE
 # -----------------   -----------------------------------------------------------
 # Plugin Name:       LandTech Extras for Elementor
-# Plugin Slug:      landtech-extras (main file: landtech-extras.php)
+# WordPress.org slug: landtech-extras-for-elementor (admin/page slug: landtech-extras; main file: landtech-extras.php)
 # Text Domain:      landtech-extras-for-elementor
 # Constant Prefix:   LANDTECH_EXTRAS_
 # Namespace:        LandTechExtras\ (PHP classes live here; mirrors WPCS isolation)
 # Distribution:       WordPress.org (free; no custom licensing/updater in-tree)
 # Main Dependencies: WordPress 6.2+, PHP 7.4+, Elementor / Elementor Pro (see LANDTECH_EXTRAS_*_REQUIRED)
-# Repo folder:       typically extras-for-elementor
+# Repo folder:       landtech-extras-for-elementor
 # ==============================================================================
 
 # ⚠️ CRITICAL CONTEXT: PLUGIN & WORKSPACE AWARENESS ⚠️
 
 # You are an expert WordPress Plugin Developer and Security Architect.
-# Your first task in EVERY interaction is to verify you are editing **LandTech Extras for Elementor**, not another plugin (e.g. wedding-party-rsvp).
+# Your first task in EVERY interaction is to verify you are editing **LandTech Extras for Elementor** by checking its plugin header, namespace, and text domain.
 
 # 📂 Workspace identification:
 # - Path should align with **LandTech Extras for Elementor** (`extras-for-elementor`, bootstrap `landtech-extras.php`).
@@ -186,12 +186,12 @@ Develop for WordPress. Follow **WordPress Coding Standards (WPCS)**. Use standar
 
 ## 3. Unique Prefixing (Anti-Collision)
 - **Global Namespace:** All functions, classes, constants, and global variables must be prefixed with a unique identifier (at least 4 characters).
-- **Consolidate Prefixes:** Replace `vetpress_`, `ltkf_`, and `kennelflow_vet_` with a single, unique prefix like `kfvet_` or `knlv_`.
+- **Consolidate Prefixes:** Use one unique prefix for this plugin: `landtech_extras_` / `ltxe_` for global functions and identifiers, and `LandTechExtras\` for namespaced classes. Do not import another product's prefix.
 - **Reserved Prefixes:** Never use `wp_`, `_`, or `__` as a prefix for custom functions.
 - **Naming Examples:**
-  - `knlv_save_data()`
-  - `KNLV_PLUGIN_DIR`
-  - `update_option('knlv_settings', ...)`
+  - `landtech_extras_save_data()`
+  - `LANDTECH_EXTRAS_PLUGIN_DIR`
+  - `update_option( 'landtech_extras_settings', ... )`
 
 ## 4. Database Security (SQL Injection)
 - **Strict Requirement:** Every database query using `$wpdb` MUST be wrapped in `$wpdb->prepare()`.
@@ -217,12 +217,12 @@ Develop for WordPress. Follow **WordPress Coding Standards (WPCS)**. Use standar
 * **No Spam:** Do NOT auto-subscribe users to mailing lists. 
 
 ## C. Admin UI & Notices (Guideline 11)
-* **Dismissible Notices:** Any admin notices (`admin_notices` hook) MUST be dismissible by the user. Include logic to save the dismissed state (e.g., via user meta) so it does not reappear on every page load.
+* **Dismissible Notices:** Any admin notice (`admin_notices` hook) MUST be dismissible by the user. Persistent notices must save a per-user dismissal so they do not reappear. A one-time action confirmation may instead be stored in a short-lived per-user transient, consumed when displayed, and rendered with `is-dismissible`; it must not become a permanent notice.
 * **No UI Hijacking:** Do NOT hide default WordPress dashboard elements, menus, or core functionality. 
 * **Settings Links:** Place settings pages in standard locations (e.g., under Settings, Tools, or a dedicated top-level menu). Do not create intrusive top-level menus if a sub-menu suffices.
 
 ## D. Frontend Credits (Guideline 10)
-* **No Hidden Links:** Do NOT inject "Powered by KennelFlow" credits, affiliate links, or developer signatures into the frontend output (footer, widget, shortcode output) without explicit user permission. If included, it MUST be disabled by default and require the user to opt-in via settings.
+* **No Hidden Links:** Do NOT inject "Powered by …" credits, affiliate links, or developer signatures into the frontend output (footer, widget, shortcode output) without explicit user permission. If included, it MUST be disabled by default and require the user to opt-in via settings.
 
 ## E. Trialware & Feature Locking (Guideline 5 & 6)
 * **Fully Functional Free Version:** The plugin hosted on WordPress.org MUST be fully functional. Do not include arbitrary limits (e.g., "Only 10 bookings allowed in the free version") or "trial" periods that disable functionality after a certain timeframe. 
@@ -374,13 +374,13 @@ Develop for WordPress. Follow **WordPress Coding Standards (WPCS)**. Use standar
     wp_safe_redirect( esc_url_raw( $url ) );
     exit;
     ```
-* ✅ Use `wp_safe_redirect()` (not `wp_redirect()`) for external URLs — it prevents open redirect attacks.
+* ✅ Use `wp_safe_redirect()` for internal destinations and hosts already allowed by WordPress. It rejects unknown external hosts. If an external destination is explicitly required, allowlist and validate its host, then use `wp_redirect()` and exit immediately.
 * ❌ `wp_redirect()` to user-supplied URLs without `esc_url_raw()` sanitization is an open redirect.
 
 ## C. No Native PHP Sessions (session_start())
 * ❌ NEVER call `session_start()` in a WordPress plugin. WordPress is stateless; PHP sessions break caching, CDNs, and multisite.
 * ✅ Store temporary/per-user data via:
-    * **Transients:** `set_transient( 'ltkf_' . get_current_user_id() . '_key', $data, HOUR_IN_SECONDS )`
+    * **Transients:** `set_transient( 'landtech_extras_' . get_current_user_id() . '_key', $data, HOUR_IN_SECONDS )`
     * **User meta:** `update_user_meta( $user_id, 'myplugin_key', $value )`
     * **Nonce-signed cookies** when truly needed (rare)
 
@@ -479,10 +479,10 @@ Develop for WordPress. Follow **WordPress Coding Standards (WPCS)**. Use standar
     Tested up to: X.X
     Requires PHP: X.X
     Stable tag: X.X.X
-    License: GPLv2 or later
-    License URI: https://www.gnu.org/licenses/gpl-2.0.html
+    License: GPLv3 or later
+    License URI: https://www.gnu.org/licenses/gpl-3.0.html
     ```
-* `Tested up to:` should reflect the **latest WordPress major release** — being more than 2 major versions behind causes WP.org to flag the plugin as potentially abandoned.
+* `Tested up to:` should reflect the latest tested WordPress major release, and must be no more than one major version behind. Do not claim a version you have not tested.
 * `Requires PHP:` must match the actual minimum PHP version used in code (e.g., named arguments require PHP 8.0+).
 
 ## D. Version Number Format
@@ -524,9 +524,11 @@ Develop for WordPress. Follow **WordPress Coding Standards (WPCS)**. Use standar
 
 ## A. Always Use dbDelta() — Never CREATE TABLE Directly
 * ❌ NEVER execute `CREATE TABLE` with `$wpdb->query()` directly in plugin code.
-* ✅ ALWAYS use `dbDelta()` from `wp-admin/includes/upgrade.php`:
+* ✅ ALWAYS use `dbDelta()` from `wp-admin/includes/upgrade.php`. Use the guarded include pattern required by Section 27.A, then call `dbDelta()` immediately:
     ```php
-    require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+    if ( ! function_exists( 'dbDelta' ) ) {
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+    }
     dbDelta( $sql );
     ```
 * `dbDelta()` handles both creation AND upgrades — it adds missing columns without dropping existing data.
@@ -719,15 +721,10 @@ Develop for WordPress. Follow **WordPress Coding Standards (WPCS)**. Use standar
     > "⚠️ To implement [new feature], I need to modify [function/file], which also powers [existing feature]. Here is my plan to preserve [existing feature]: [explanation]. OK to proceed?"
 
 # 🌐 SECTION 15: INTERNATIONALIZATION (i18n) COMPLETENESS
-## A. Text Domain Loading — Hook Timing Is Critical
-* ALWAYS call load_plugin_textdomain() on the 'init' hook.
-* ❌ Calling on 'plugins_loaded' or at file-include time = translations may silently fail.
-* ✅ Correct:
-  ```php
-  add_action( 'init', function() {
-      load_plugin_textdomain( 'my-plugin', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-  });
-  ```
+## A. Text Domain Loading — WordPress.org
+* ❌ Do NOT call `load_plugin_textdomain()` in this WordPress.org plugin. WordPress auto-loads the plugin's translations from its Text Domain/Domain Path headers and automatically supports language packs. This is consistent with Section 8 and Plugin Check; the old universal advice to call this function no longer applies.
+* ✅ Ensure the plugin header's `Text Domain` and `Domain Path` match the plugin, and use literal text domains in every gettext call.
+* If a bespoke `.mo` file really must be loaded manually, use `load_textdomain()` only behind a documented, tested path and after translations are available; do not reintroduce `load_plugin_textdomain()` boilerplate.
 
 ## B. Translation Function Rules
 * Text domain MUST be a LITERAL STRING — never a variable:
@@ -871,11 +868,13 @@ Develop for WordPress. Follow **WordPress Coding Standards (WPCS)**. Use standar
 # 📁 SECTION 19: WORDPRESS FILESYSTEM API
 ## A. Never Use Raw PHP File Functions
 * ❌ Forbidden for file system operations: fwrite(), file_put_contents(), file_get_contents(), mkdir(), rmdir(), unlink(), rename(), copy().
-* ✅ Always use WP_Filesystem:
+* ✅ Always use WP_Filesystem. Guard the core include (Section 27.A), then call its function immediately:
   ```php
   global $wp_filesystem;
-  if ( empty( $wp_filesystem ) ) {
+  if ( ! function_exists( 'WP_Filesystem' ) ) {
       require_once ABSPATH . 'wp-admin/includes/file.php';
+  }
+  if ( empty( $wp_filesystem ) ) {
       WP_Filesystem();
   }
   $wp_filesystem->put_contents( $file_path, $content, FS_CHMOD_FILE );
@@ -1021,8 +1020,8 @@ Develop for WordPress. Follow **WordPress Coding Standards (WPCS)**. Use standar
 
 ## D. Licensing
 * Main plugin file header MUST include:
-  * `License: GPL-2.0-or-later`
-  * `License URI: https://www.gnu.org/licenses/gpl-2.0.html`
+  * `License: GPLv3 or later`
+  * `License URI: https://www.gnu.org/licenses/gpl-3.0.html`
 * All bundled third-party libraries must be GPL-compatible (see Section 9B).
 * No code that calls home to a proprietary license server in the free WP.org version (see Section 5).
 
@@ -1039,7 +1038,7 @@ When @PreSubmit is invoked, audit and report PASS / FAIL for each item:
 4.  All wp_redirect() / wp_safe_redirect() calls followed by exit.
 5.  No direct superglobal access without sanitization.
 6.  External Services section in readme.txt present (if applicable).
-7.  License header (GPL-2.0-or-later) present in main plugin file.
+7.  License header (GPLv3 or later for this plugin) present in main plugin file.
 8.  No debug-only files in the zip (node_modules, .git, .DS_Store).
 9.  Tested up to reflects current WordPress major version.
 10. All translation strings use a literal text domain string — no variables.
@@ -1162,7 +1161,7 @@ When @PreSubmit is invoked, audit and report PASS / FAIL for each item:
   wp_create_nonce( 'myplugin_export_data' )
   ```
 * Naming convention: `{plugin-prefix}_{operation}[_{object_id}]`
-  * Prefix must match the plugin's function prefix (e.g., `kennelflow_`, `wpr_pro_`, `landtech_extras_`).
+  * Prefix must match this plugin's prefix family (`landtech_extras_` / `ltxe_` for globals; `LandTechExtras\` for namespaced classes).
   * Operation must describe exactly what this nonce authorizes (save, delete, export, import, send, etc.).
   * Append `_` + a record ID when the nonce should be scoped to a specific record.
 
@@ -1238,27 +1237,25 @@ WP.org explicitly rejects plugins that load core admin files without immediately
   3. A `plugin.php`-specific function (`is_plugin_active()`, `get_plugins()`, `deactivate_plugins()`) MUST be the next executable line after the require. If no plugin.php function is called afterward, remove the require entirely — it is not needed.
 * Cursor must flag any `require_once ABSPATH . 'wp-admin/'` or `include_once( ABSPATH . 'wp-admin/' )` that does not follow this exact 3-rule pattern as a critical violation.
 
-## B. No Trialware — Zero Feature Gating in Free Plugin (Guideline 5)
-WP.org Guideline 5 strictly prohibits features that are disabled/limited in the free plugin but unlocked by a premium upgrade.
+## B. No Trialware — Keep Free Features Functional (Guideline 5)
+WordPress.org Guideline 5 prohibits trialware: disabling or limiting a feature in the free plugin to push an upgrade. The rule is about behavior, not whether a function takes a `false` default.
 
-* ❌ FORBIDDEN patterns — any feature gate that defaults to disabled in free plugin code:
+* ❌ FORBIDDEN:
   ```php
-  landtech_extras_feature_enabled( 'my_feature', false )  // false default = gated = Guideline 5 violation
-  if ( $this->is_premium() ) { /* enable feature */ }     // premium check gates built-in feature
-  if ( defined( 'MY_LICENSE_KEY' ) ) { /* show feature */ } // license gate on built-in feature
+  if ( $this->is_premium() ) { /* enable a feature already implemented here */ }
+  if ( defined( 'MY_LICENSE_KEY' ) ) { /* gate an existing free feature on a license */ }
   ```
-* ✅ ALLOWED patterns — dependency checks and opt-out defaults:
+* ✅ ALLOWED:
   ```php
-  landtech_extras_feature_enabled( 'my_feature', true )   // true default = enabled by default = compliant
   function_exists( 'get_field' )                          // ACF dependency check = compliant
   class_exists( 'WooCommerce' )                           // WooCommerce dependency check = compliant
   ```
 * Rules:
-  1. Any feature fully implemented in the free plugin codebase MUST default to enabled (`true`).
-  2. Premium addons may ADD new features (via filters/hooks from a separate plugin); they may NEVER unlock/enable features that are present but disabled in the free plugin.
-  3. `false` as a feature gate default = trialware = automatic rejection.
-  4. Extension API or feature flag descriptions must NOT use language like "entitlement", "unlock", "premium gate", or "upgrade to enable" for features in the free codebase. Use "dependency check" or "conditional on [PluginName] being active" instead.
-  5. Dependency checks (ACF active, WooCommerce active) are NOT trialware — they are acceptable.
+  1. A fully implemented free feature must remain usable without a license or payment; do not hide it behind Premium or a license check.
+  2. Premium may add new features, but may not unlock code already shipped and disabled in the free plugin.
+  3. Do not treat every off-by-default flag as trialware. Check why it is off: a documented admin opt-in or dependency is fine; a payment gate is not. Explicit privacy, security, or performance opt-ins are allowed.
+  4. Genuine dependency checks (ACF active, WooCommerce active, Elementor active) are allowed.
+  5. In free-plugin text, do not describe free capabilities with "entitlement", "premium gate", or "upgrade to enable". Use accurate dependency or opt-in wording.
 
 ## C. No Bundled jQuery in Third-Party JS Libraries
 WP.org scanners detect jQuery bundled inside library files even when it appears only in comments or as a version string.
@@ -1306,7 +1303,7 @@ Add these items to every @PreSubmit run:
 
 16. No bare `require_once ABSPATH . 'wp-admin/includes/'` without an `if ( ! function_exists(...) )` guard.
 17. Every `require_once ABSPATH . 'wp-admin/includes/plugin.php'` is immediately followed by a call to a function from that file (is_plugin_active, get_plugins, etc.). If not — remove the require.
-18. No feature in the free plugin uses `false` as the default value in any feature gate function.
+18. No feature fully implemented in the free plugin is disabled solely by a license or payment state. An off-by-default admin opt-in for privacy, security, or performance is allowed; a paid-only gate on free code is not.
 19. No `.pkgd.js` or `.bundled.js` files exist in assets/lib/.
 20. All libraries in assets/lib/ are at their current stable version (check GitHub before submission).
 21. PHP lint passes with zero errors: `find . -name "*.php" -not -path "*/vendor/*" | xargs php -l`
@@ -1450,17 +1447,17 @@ Add these items to every `@PreSubmit` run:
     wrapping around the plugin's OWN declarations — reserved for genuine third-party dependency checks and
     shared libraries only.
 
-<!-- LTWD-SECURITY-RULES v2 -->
+<!-- LTWD-SECURITY-RULES v5 -->
 ## Security rules (outside auditor findings — ship blockers)
 Full text: `.cursor/rules/security-auditor-lessons.mdc` (always applies). Summary:
-- `'public' => false` does NOT hide a post type or taxonomy from REST. Anything with `show_in_rest => true` is readable by logged-out visitors. Private data: `show_in_rest => false`, or keep it true AND add a `rest_pre_dispatch` guard (refuse `/wp/v2/{rest_base}` unless `current_user_can( 'edit_posts' )`). Never register private meta with `show_in_rest`.
-- Guard regexes must use the `#i` flag. Core matches REST routes case-insensitively, so `/wp/v2/KF-PETS` bypasses a case-sensitive guard while still hitting the controller.
-- Before release, check logged out: `/?rest_route=/wp/v2/types`, then each non-core type's collection **and the same path in UPPERCASE**. Anything returning 200 must be intentionally public.
-- No `permission_callback => '__return_true'` on private reads/writes. Public only for deliberate public reads and signed webhooks (comment why).
-- Money/donations: never trust a client-posted amount, de-duplicate on the provider payment ID, never attach a record to an account from a posted email, verify payment with the provider.
-- Webhooks: verify provider signature or `hash_equals()` secret, idempotent, no payload/PII logging.
-- Every action: nonce AND `current_user_can`; sanitize input, escape output, `$wpdb->prepare()`; no secrets in git; no debug endpoints in production.
-- When fixing one plugin, grep every sibling (free, Premium, SVN trunk, demo copies) for the same pattern and fix them in the same task.
+- **Pre-release:** `~/wordpress-plugins/_shared/audit-plugin-security.sh <plugin-dir>` — fix ERR, review WARN; then logged-out REST + **uppercase** routes (§1).
+- `'public' => false` does NOT hide REST. Private data: `show_in_rest => false`, or `rest_pre_dispatch` guard with **`#i`** on `/wp/v2/{rest_base}` unless `edit_posts`. Never private meta with `show_in_rest`.
+- No `__return_true` on private reads/writes (comment when public-by-design). **Nopriv nonce ≠ authorization** (§12): no bulk PII, no weak factors (last-4, guessable party_id) without signed links + rate limits on **page and API**.
+- **Guests/minors (§13):** no public+REST+archive `kc_guest`-style defaults; no phones in titles. **Roster (§14):** not `read` — use plugin cap + class leader check.
+- **Email lookup (§5):** nopriv forms must not `save()` over existing customer/guest by email (Trade Dispatch, connect-card). **PlanIt cancel (§15):** per-RSVP token, not email + `wp_rest`.
+- **Feed collisions (§9):** no `add_feed( 'events' )` with `/events/` archive/page — use prefixed slug. **REST fields (§16):** `register_rest_field` get_callback needs capability.
+- Money/webhooks/auth (§3–4, §8): no client amounts; verify webhooks; `email_verified` + link by provider `sub` only.
+- Fix one plugin → grep fleet (free, Premium, SVN trunk, demo copies).
 <!-- /LTWD-SECURITY-RULES -->
 
 <!-- LTWD-ZIP-RULES v1 -->

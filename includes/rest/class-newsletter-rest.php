@@ -89,6 +89,14 @@ add_action( 'rest_api_init', 'landtech_extras_register_newsletter_rest' );
  * @return WP_REST_Response|WP_Error
  */
 function landtech_extras_newsletter_rest_callback( $request ) {
+	$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$key   = 'ltxe_news_rl_' . substr( hash_hmac( 'sha256', $ip, wp_salt( 'auth' ) ), 0, 16 );
+	$hits  = absint( get_transient( $key ) ) + 1;
+	set_transient( $key, $hits, MINUTE_IN_SECONDS );
+	if ( $hits > 5 ) {
+		return new WP_Error( 'ltxe_news_rate', __( 'Too many subscribe attempts. Please try again later.', 'landtech-extras-for-elementor' ), array( 'status' => 429 ) );
+	}
+
 	$email = $request->get_param( 'email' );
 	if ( ! is_email( $email ) ) {
 		return new WP_Error( 'ltxe_news_email', __( 'Please enter a valid email address.', 'landtech-extras-for-elementor' ), array( 'status' => 400 ) );

@@ -92,6 +92,7 @@ class Modules_Manager {
 			'tags-cloud-sphere',
 			'newsletter-signup',
 			'media-gallery',
+			'woo-product-parts',
 		];
 	}
 

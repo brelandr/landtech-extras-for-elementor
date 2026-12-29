@@ -314,6 +314,9 @@ rsync -a \
 	--exclude='phpcs.xml' \
 	--exclude='phpcs.xml.dist' \
 	--exclude='phpcs.security.xml' \
+	--exclude='phpstan.neon' \
+	--exclude='phpstan.neon.dist' \
+	--exclude='phpstan-baseline.neon' \
 	--exclude='phpunit.xml' \
 	--exclude='phpunit.xml.dist' \
 	--exclude='.phpunit.result.cache' \
@@ -442,6 +445,9 @@ fi
 	-x "${ZIP_PREFIX}/phpcs.xml" \
 	-x "${ZIP_PREFIX}/phpcs.xml.dist" \
 	-x "${ZIP_PREFIX}/phpcs.security.xml" \
+	-x "${ZIP_PREFIX}/phpstan.neon" \
+	-x "${ZIP_PREFIX}/phpstan.neon.dist" \
+	-x "${ZIP_PREFIX}/phpstan-baseline.neon" \
 	-x "${ZIP_PREFIX}/.deploy-trigger" \
 	-x "${ZIP_PREFIX}/.deploy-test" \
 	-x "${ZIP_PREFIX}/scripts/*" \

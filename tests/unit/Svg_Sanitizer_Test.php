@@ -77,6 +77,17 @@ class Svg_Sanitizer_Test extends TestCase {
 		$this->assertStringContainsString( '<text', strtolower( $clean ) );
 	}
 
+	public function test_strips_animatecolor_xml_base_and_css_url() {
+		$raw = '<svg xmlns="http://www.w3.org/2000/svg" xml:base="https://evil.example/"><animateColor attributeName="fill" to="red"/><rect width="1" height="1" style="fill:url(https://evil.example/x)"/></svg>';
+		$clean = $this->sanitize( $raw );
+
+		$this->assertIsString( $clean );
+		$this->assertStringNotContainsString( 'animatecolor', strtolower( $clean ) );
+		$this->assertStringNotContainsString( 'xml:base', strtolower( $clean ) );
+		$this->assertStringNotContainsString( 'url(', strtolower( $clean ) );
+		$this->assertStringContainsString( '<rect', strtolower( $clean ) );
+	}
+
 	public function test_keeps_plain_svg() {
 		$raw = '<svg xmlns="http://www.w3.org/2000/svg"><path d="M1 1" fill="#fff"/></svg>';
 		$clean = $this->sanitize( $raw );

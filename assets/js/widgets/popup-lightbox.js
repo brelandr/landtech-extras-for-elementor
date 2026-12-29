@@ -169,6 +169,25 @@
 				}
 			}
 
+			function safePopupUrl( url ) {
+				if ( ! url || 'string' !== typeof url ) {
+					return '';
+				}
+				var raw = String( url ).trim();
+				if ( ! raw || '#' === raw.charAt( 0 ) ) {
+					return '';
+				}
+				try {
+					var parsed = new URL( raw, window.location.href );
+					if ( 'http:' !== parsed.protocol && 'https:' !== parsed.protocol ) {
+						return '';
+					}
+					return parsed.href;
+				} catch ( err ) {
+					return '';
+				}
+			}
+
 			function buildGlightbox() {
 				var popupType 	= elementSettings.popup_type,
 					elements 	= [],
@@ -177,17 +196,17 @@
 
 				if ( 'iframe' === popupType ) {
 					slide = {
-						href: $trigger.attr( 'href' ) || $content.data( 'ee-popup-url' ),
+						href: safePopupUrl( $trigger.attr( 'href' ) || $content.data( 'ee-popup-url' ) ),
 						type: 'iframe',
 					};
 				} else if ( 'image' === popupType ) {
 					slide = {
-						href: $trigger.attr( 'href' ) || $content.data( 'ee-popup-url' ),
+						href: safePopupUrl( $trigger.attr( 'href' ) || $content.data( 'ee-popup-url' ) ),
 						type: 'image',
 					};
 				} else if ( 'url' === popupType ) {
 					slide = {
-						href: $content.data( 'ee-popup-url' ),
+						href: safePopupUrl( $content.data( 'ee-popup-url' ) ),
 						type: 'ajax',
 					};
 				} else {
@@ -269,6 +288,15 @@
 			}
 
 			function openLightbox() {
+				var popupType = elementSettings.popup_type;
+				if ( 'iframe' === popupType || 'image' === popupType || 'url' === popupType ) {
+					var candidate = ( 'url' === popupType )
+						? $content.data( 'ee-popup-url' )
+						: ( $trigger.attr( 'href' ) || $content.data( 'ee-popup-url' ) );
+					if ( ! safePopupUrl( candidate ) ) {
+						return;
+					}
+				}
 				lastFocusedEl = document.activeElement;
 				closeForeignLightbox();
 				if ( ! glightboxInstance ) {

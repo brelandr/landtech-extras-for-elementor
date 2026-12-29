@@ -123,7 +123,10 @@ class Acf extends Meta_Base {
 		$show_group 		= ! empty( $options['show_group'] ) && $options['show_group'];
 
 		foreach ( $query->posts as $post ) {
-			$field_settings 	= unserialize( $post->post_content );
+			$field_settings 	= unserialize( $post->post_content, array( 'allowed_classes' => false ) );
+			if ( ! is_array( $field_settings ) || empty( $field_settings['type'] ) ) {
+				continue;
+			}
 			$field_type 		= $field_settings['type'];
 
 			if ( ! $this->is_valid_field_type( $options['field_type'], $field_type ) ) {

@@ -1,0 +1,123 @@
+.ltxe-product-part {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.ltxe-product-title {
+	margin: 0;
+}
+
+.ltxe-product-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ltxe-product-title a:hover {
+	text-decoration: underline;
+}
+
+.ltxe-product-image {
+	position: relative;
+}
+
+.ltxe-product-image .woocommerce-product-gallery {
+	position: relative;
+	float: none !important;
+	width: 100% !important;
+	margin-bottom: 0;
+}
+
+.ltxe-product-image .woocommerce-product-gallery img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.ltxe-product-image .woocommerce-product-gallery .flex-viewport {
+	margin-bottom: 1em;
+}
+
+.ltxe-product-image .woocommerce-product-gallery ol.flex-control-thumbs,
+.ltxe-product-image .woocommerce-product-gallery ol.flex-control-nav {
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	list-style: none;
+}
+
+.ltxe-product-image .woocommerce-product-gallery ol.flex-control-thumbs li,
+.ltxe-product-image .woocommerce-product-gallery ol.flex-control-nav li {
+	float: left;
+	width: 25%;
+	margin: 0;
+	padding: 0 4px 4px 0;
+	cursor: pointer;
+	list-style: none;
+}
+
+.ltxe-product-image .woocommerce-product-gallery ol.flex-control-thumbs li img {
+	opacity: 0.5;
+}
+
+.ltxe-product-image .woocommerce-product-gallery ol.flex-control-thumbs li img.flex-active,
+.ltxe-product-image .woocommerce-product-gallery ol.flex-control-thumbs li img:hover {
+	opacity: 1;
+}
+
+.ltxe-product-image span.onsale {
+	position: absolute;
+	top: 0.5em;
+	left: 0.5em;
+	z-index: 9;
+	min-height: 3.236em;
+	min-width: 3.236em;
+	margin: 0;
+	padding: 0.202em;
+	border-radius: 100%;
+	background-color: #5c5806;
+	color: #fff;
+	font-weight: 700;
+	line-height: 3.236;
+	text-align: center;
+}
+
+.ltxe-product-rating .woocommerce-product-rating {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem;
+	margin-bottom: 0;
+}
+
+.ltxe-product-rating .star-rating {
+	margin: 0;
+}
+
+.ltxe-product-add-to-cart form.cart {
+	margin-bottom: 0;
+}
+
+.ltxe-product-part-empty {
+	padding: 0.75rem;
+	border: 1px dashed currentColor;
+	font-size: 0.9em;
+}
+
+.ltxe-woo-product-tabs .ltxe-tabs__tab-icon {
+	display: inline-flex;
+	align-items: center;
+	line-height: 1;
+}
+
+.ltxe-woo-product-tabs .ltxe-tabs__tab-icon svg {
+	width: 1em;
+	height: 1em;
+}
+
+.ltxe-woo-product-tabs .ltxe-tabs__panel > :first-child {
+	margin-top: 0;
+}
+
+.ltxe-woo-product-tabs .ltxe-tabs__panel > :last-child {
+	margin-bottom: 0;
+}
