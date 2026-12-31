@@ -48,8 +48,10 @@ abstract class Posts_Base extends Extras_Widget {
 	 */
 	protected function register_query_content_controls( $condition = [] ) {
 
-		// Posts_Base query UI depends on Elementor Pro group controls; avoid fatal if Pro is inactive.
+		// Posts_Base query UI depends on Elementor Pro group controls; offer a narrow
+		// latest/related fallback so a Pro-free content template can still use the Posts Extra cards.
 		if ( ! landtech_extras_is_elementor_pro_active() ) {
+			$this->register_fallback_query_controls( $condition );
 			return;
 		}
 
@@ -161,6 +163,58 @@ abstract class Posts_Base extends Extras_Widget {
 	}
 
 	/**
+	 * Minimal Pro-free query controls for content-template related blocks.
+	 *
+	 * @since 3.0.19
+	 *
+	 * @param array<string,mixed> $condition Control condition.
+	 * @return void
+	 */
+	protected function register_fallback_query_controls( $condition = [] ) {
+		$this->start_controls_section(
+			'section_query_fallback',
+			[
+				'label'     => __( 'Query', 'landtech-extras-for-elementor' ),
+				'tab'       => Controls_Manager::TAB_CONTENT,
+				'condition' => $condition,
+			]
+		);
+
+		$this->add_control(
+			'posts_post_type',
+			[
+				'label'   => __( 'Source', 'landtech-extras-for-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'post',
+				'options' => [
+					'post'    => __( 'Latest posts', 'landtech-extras-for-elementor' ),
+					'related' => __( 'Related posts', 'landtech-extras-for-elementor' ),
+				],
+			]
+		);
+		$this->add_control(
+			'posts_per_page',
+			[
+				'label'   => __( 'Posts per page', 'landtech-extras-for-elementor' ),
+				'type'    => Controls_Manager::NUMBER,
+				'default' => 3,
+				'min'     => 1,
+			]
+		);
+		$this->add_control(
+			'related_taxonomy',
+			[
+				'label'     => __( 'Related by taxonomy', 'landtech-extras-for-elementor' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => 'category',
+				'condition' => [ 'posts_post_type' => 'related' ],
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
 	 * Query Posts
 	 *
 	 * @since  2.2.0
@@ -261,6 +315,13 @@ abstract class Posts_Base extends Extras_Widget {
 	public function set_query( $query_args ) {
 
 		if ( ! landtech_extras_is_elementor_pro_active() ) {
+			if ( 'related' === $this->get_settings( 'posts_post_type' ) ) {
+				$this->_query = $this->get_fallback_related_query( $query_args );
+				$this->_query = apply_filters( 'landtech_extras/widgets/posts/query', $this->_query );
+
+				return;
+			}
+
 			$post_type = $this->get_settings( 'posts_post_type' );
 
 			if ( empty( $post_type ) || in_array( $post_type, array( 'current_query', 'related', 'by_id' ), true ) ) {
@@ -308,6 +369,81 @@ abstract class Posts_Base extends Extras_Widget {
 		$this->_query = apply_filters( 'landtech_extras/widgets/posts/query', $this->_query );
 
 		remove_filter( 'elementor/query/get_query_args/current_query', [ $this, 'fix_default_query_args' ] );
+	}
+
+	/**
+	 * Build a related-posts query without Elementor Pro's Query Control module.
+	 *
+	 * Same post type, excludes the current post, and matches the chosen taxonomy's
+	 * terms. With no terms it falls back to the latest posts in that post type.
+	 *
+	 * @since 3.0.19
+	 *
+	 * @param array<string,mixed> $query_args Query args assembled by query_posts().
+	 * @return \WP_Query
+	 */
+	protected function get_fallback_related_query( $query_args ) {
+		$args = self::get_fallback_related_query_args( $query_args, $this->get_settings(), (int) get_the_ID() );
+
+		return new \WP_Query( $args );
+	}
+
+	/**
+	 * Build the query args for the Pro-free related fallback.
+	 *
+	 * Public so it can be reused by integrations and tested without a full Elementor widget.
+	 *
+	 * @since 3.0.19
+	 *
+	 * @param array<string,mixed> $query_args Query args assembled by query_posts().
+	 * @param array<string,mixed> $settings  Widget settings.
+	 * @param int                 $post_id   Source post ID.
+	 * @return array<string,mixed>
+	 */
+	public static function get_fallback_related_query_args( $query_args, $settings, $post_id ) {
+		$post_id   = absint( $post_id );
+		$post_type = $post_id > 0 ? (string) get_post_type( $post_id ) : 'post';
+		$post_type = '' !== $post_type ? $post_type : 'post';
+		$taxonomy  = sanitize_key( (string) ( $settings['related_taxonomy'] ?? 'category' ) );
+		$taxonomy  = '' !== $taxonomy && taxonomy_exists( $taxonomy ) ? $taxonomy : 'category';
+		$term_ids  = [];
+
+		if ( $post_id > 0 && is_object_in_taxonomy( $post_type, $taxonomy ) ) {
+			$terms = wp_get_post_terms( $post_id, $taxonomy, [ 'fields' => 'ids' ] );
+			if ( is_array( $terms ) ) {
+				$term_ids = array_values( array_filter( array_map( 'absint', $terms ) ) );
+			}
+		}
+
+		$fallback_args = wp_parse_args(
+			$query_args,
+			[
+				'post_type'           => $post_type,
+				'post_status'         => 'publish',
+				'posts_per_page'      => max( 1, absint( $settings['posts_per_page'] ?? get_option( 'posts_per_page' ) ) ),
+				'paged'               => max( 1, absint( get_query_var( 'paged' ) ) ),
+				'ignore_sticky_posts' => 1,
+				'orderby'             => 'date',
+				'order'               => 'DESC',
+			]
+		);
+		$fallback_args['post_type'] = $post_type;
+		if ( $post_id > 0 ) {
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Exclude only the current post from its related list.
+			$fallback_args['post__not_in'] = [ $post_id ];
+		}
+		if ( ! empty( $term_ids ) ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Related-by-term query requires tax_query.
+			$fallback_args['tax_query'] = [
+				[
+					'taxonomy' => $taxonomy,
+					'field'    => 'term_id',
+					'terms'    => $term_ids,
+				],
+			];
+		}
+
+		return $fallback_args;
 	}
 
 	/**

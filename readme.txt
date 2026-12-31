@@ -4,7 +4,7 @@ Contributors: brelandr
 Tags: elementor, pdf, accessibility, gallery, comparison-table
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 3.0.18
+Stable tag: 3.0.19
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -275,6 +275,9 @@ Before publishing a public GitHub mirror, verify any **Repository** or **Source*
 
 == Upgrade Notice ==
 
+= 3.0.19 =
+Posts Extra now has a Pro-free latest/related query fallback for Content Template related blocks. Please update.
+
 = 3.0.18 =
 Adds the free Content Cloner plus free WooCommerce product parts and configurable Product Tabs. Please update.
 
@@ -343,6 +346,12 @@ Recommended update: new Tabs and Table of Contents widgets, plus Search Form **I
 Thanks to kta1kri, an independent security researcher focused on coordinated vulnerability disclosure and security audits, for reporting Lottie expression execution, unsafe SVG and Inline SVG link rewriting, and javascript: addresses in widget links (addressed in 3.0.11), plus follow-up hardening in 3.0.12.
 
 == Changelog ==
+
+= 3.0.19 =
+* Add: Posts Extra now offers a narrow latest/related query fallback when Elementor Pro is inactive. Related posts match the current post's chosen taxonomy terms and exclude the current post; no terms falls back to recent posts of the same type.
+* Fix: Posts Extra loop grids now reserve the responsive column gap without adding it to the percentage column width, so desktop 3-up and tablet 2-up rows keep their intended columns instead of wrapping the last card. A responsive row-gap keeps wrapped tablet and mobile rows spaced.
+* Fix: When Elementor Pro is not loaded (including a WP-CLI request that skips it), the plugin no longer reads an undefined ELEMENTOR_PRO_VERSION constant during its load-time version check.
+* Fix: The bundled One Page Nav Playground demo now includes the three `.ltxe-opn-demo-sec` target sections its selector expects.
 
 = 3.0.18 =
 * Add: Content Cloner — clone posts, pages, WooCommerce products (including variations), and enabled custom post types from the content list or standard editor. Clones are drafts, reuse media, and leave the original unchanged.

@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Plugin Name:       LandTech Extras for Elementor
  * Plugin URI:        https://extrasforelementor.com/
  * Description:       Free Elementor widgets: PDF embed, comparison tables, FAQ and recipe schema, filterable galleries, and a table of contents.
- * Version:           3.0.18
+ * Version:           3.0.19
  * Elementor tested up to: 4.3.2
  * Elementor Pro tested up to: 4.3.2
  *
@@ -102,7 +102,7 @@ if ( ! defined( 'LANDTECH_EXTRAS_ASSETS_URL' ) ) {
 	define( 'LANDTECH_EXTRAS_ASSETS_URL', LANDTECH_EXTRAS_URL . 'assets/' );
 }
 if ( ! defined( 'LANDTECH_EXTRAS_VERSION' ) ) {
-	define( 'LANDTECH_EXTRAS_VERSION', '3.0.18' );
+	define( 'LANDTECH_EXTRAS_VERSION', '3.0.19' );
 }
 if ( ! defined( 'LANDTECH_EXTRAS_CORE_API' ) ) {
 	define( 'LANDTECH_EXTRAS_CORE_API', 1 );
@@ -267,7 +267,7 @@ function landtech_extras_load() {
 	}
 
 	// Check Elementor Pro version required
-	if ( landtech_extras_is_elementor_pro_active() ) {
+	if ( landtech_extras_is_elementor_pro_active() && defined( 'ELEMENTOR_PRO_VERSION' ) ) {
 		if ( ! version_compare( ELEMENTOR_PRO_VERSION, LANDTECH_EXTRAS_ELEMENTOR_PRO_VERSION_REQUIRED, '>=' ) ) {
 			add_action( 'admin_notices', 	'landtech_extras_fail_load_elementor_pro_out_of_date', 9999 );
 			add_action( 'admin_init', 		'landtech_extras_deactivate' );

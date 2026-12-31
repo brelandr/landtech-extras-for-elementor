@@ -1010,6 +1010,14 @@ function landtech_extras_playground_get_demo_definitions( array $images ) {
 						'smooth'          => 'yes',
 					)
 				),
+				landtech_extras_playground_widget(
+					'html',
+					array(
+						'html' => '<section class="ltxe-opn-demo-sec" id="ltxe-opn-overview" data-ltxe-opn-title="Overview" style="min-height:70vh;padding:4rem 1.5rem"><h2>Overview</h2><p>One Page Nav scrolls to each of these sections.</p></section>'
+							. '<section class="ltxe-opn-demo-sec" id="ltxe-opn-features" data-ltxe-opn-title="Features" style="min-height:70vh;padding:4rem 1.5rem"><h2>Features</h2><p>The active dot updates as you scroll.</p></section>'
+							. '<section class="ltxe-opn-demo-sec" id="ltxe-opn-contact" data-ltxe-opn-title="Contact" style="min-height:70vh;padding:4rem 1.5rem"><h2>Contact</h2><p>Tooltip and smooth scrolling are enabled on this demo.</p></section>',
+					)
+				),
 			),
 		),
 		array(

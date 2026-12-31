@@ -27,7 +27,7 @@ if ( ! defined( 'YEAR_IN_SECONDS' ) ) {
 	define( 'YEAR_IN_SECONDS', 31536000 );
 }
 if ( ! defined( 'LANDTECH_EXTRAS_VERSION' ) ) {
-	define( 'LANDTECH_EXTRAS_VERSION', '3.0.18' );
+	define( 'LANDTECH_EXTRAS_VERSION', '3.0.19' );
 }
 if ( ! defined( 'LANDTECH_EXTRAS_PATH' ) ) {
 	define( 'LANDTECH_EXTRAS_PATH', dirname( __DIR__ ) . '/' );
