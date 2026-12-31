@@ -1,0 +1,115 @@
+=== LandTech Extras for Elementor — external services & bundled libraries ===
+
+WordPress.org requires disclosure when a plugin contacts third-party services. Full Terms of Service and Privacy Policy links are below.
+
+This plugin may cause the site, the WordPress admin, or the Elementor editor to contact third-party services when you enable the related features or save API credentials. For each service below, direct links to its **Terms of Service** (or equivalent) and **Privacy Policy** are provided.
+
+**Google Maps Platform (Google LLC)**
+
+When you enable the Google Map widget or turn on **Load Google Maps API** under Elementor → LandTech Extras → APIs, visitors’ browsers may load the Maps JavaScript API from Google (`maps.googleapis.com`, including via bundled `assets/lib/gmap3/gmap3.js`). Requests can include the **Maps API key** you enter in settings, map coordinates or place queries you configure, and typical browser HTTP metadata. [Terms of Service](https://cloud.google.com/maps-platform/terms) · [Privacy Policy](https://policies.google.com/privacy)
+
+**OpenStreetMap tile servers (OpenStreetMap Foundation and community tile providers)**
+
+When you set the Google Map widget **Map provider** to **OpenStreetMap**, visitors’ browsers load bundled **Leaflet** (`assets/lib/leaflet/`) and request raster map tiles from OpenStreetMap’s tile service (`tile.openstreetmap.org`, including subdomains `a`–`c`). Requests can include map tile coordinates (zoom level and x/y indices), the visitor’s IP address, and standard browser HTTP metadata. Marker icon assets are served from your site; no API key is required for the default tile layer. [OpenStreetMap Foundation Terms](https://wiki.osmfoundation.org/wiki/Terms_of_Use) · [OpenStreetMap Foundation Privacy Policy](https://wiki.osmfoundation.org/wiki/Privacy_Policy) · [OpenStreetMap copyright](https://www.openstreetmap.org/copyright)
+
+**Snazzy Maps (snazzymaps.com; operated by Atlist Inc.)**
+
+When you add a Snazzy Maps API key and search for map styles in the Elementor editor, the editor script (`assets/js/editor.js`) requests JSON from `https://snazzymaps.com/{endpoint}.json` (explore, my-styles, or favorites). Those requests can include your **Snazzy Maps API key**, pagination parameters, and standard browser HTTP metadata. Server-side PHP does not proxy these editor requests. Atlist publishes the legal terms that apply to Snazzy Maps / Atlist services: [Terms of Service](https://www.atlist.com/terms) · [Privacy Policy](https://www.atlist.com/privacy)
+
+**Instagram (Meta Platforms, Inc.)**
+
+When you use Instagram-related options (Gallery widget Instagram source or an access token under Elementor → LandTech Extras → APIs), the plugin may request data from **Instagram Graph API** (`graph.instagram.com`, including token refresh in admin) and/or **instagram.com** endpoints used by the Gallery widget. Data sent can include the **access token** you configure, API parameters required by Instagram, and standard HTTP metadata. [Instagram Terms of Service](https://www.instagram.com/legal/terms/) · [Instagram Privacy Policy](https://privacycenter.instagram.com/policy/) · [Meta Privacy Policy](https://www.facebook.com/privacy/policy/) · Meta **Developer Terms** (API use): [Terms](https://developers.facebook.com/terms/)
+
+**OpenAI (OpenAI, LLC) — optional bring-your-own-key (add-on AI workspace)**
+
+Credentials may be stored under Elementor Extras → APIs (`openai_api_key` / `ltxe_openai_key`) or as `LTXE_OPENAI_KEY` / `LANDTECH_EXTRAS_OPENAI_KEY`. This plugin does not call OpenAI. **Generate CSS ID** uses the WordPress AI Client when it is available, then a local slug. Outbound OpenAI requests happen only when the separate add-on AI workspace uses your saved key. [Terms of Service](https://openai.com/policies/terms-of-use/) · [Privacy Policy](https://openai.com/policies/privacy-policy/)
+
+**Anthropic (Anthropic, PBC) — optional bring-your-own-key (add-on AI workspace)**
+
+Same as OpenAI above: credentials may be stored here; outbound **Anthropic API** requests (e.g. `api.anthropic.com`) occur only when the separate add-on AI workspace invokes them with your saved **Anthropic API key**, messages, and parameters. [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) · [Privacy Policy](https://www.anthropic.com/legal/privacy)
+
+**Google Gemini API (Google LLC) — optional bring-your-own-key (add-on AI workspace)**
+
+Same as OpenAI above: credentials may be stored here; outbound **Gemini** requests (e.g. `generativelanguage.googleapis.com`) occur only when the separate add-on AI workspace invokes them with your saved **Gemini API key**, prompts, and parameters. [Google AI / Gemini API Terms](https://ai.google.dev/gemini-api/terms) · [Google Privacy Policy](https://policies.google.com/privacy)
+
+**User-provided iCal / calendar feeds**
+
+When the Calendar widget source is **iCal / Google Calendar URL**, the site server requests the `.ics` URL you enter (`wp_safe_remote_get`). The request includes that URL and standard HTTP metadata. No Land Tech server is involved. Review the calendar host’s terms (Google, Microsoft, Apple, or your own feed) before publishing.
+
+**YouTube (Google LLC)**
+
+When a Gallery video tile, the Media Gallery widget, or the Video Playlist widget uses a YouTube URL, visitors’ browsers load an embed iframe from `www.youtube.com` / `youtube.com`, and the gallery may request a poster image from `img.youtube.com` using the video ID. Requests can include the video ID you configured and standard browser HTTP metadata. No YouTube API key is stored. [Terms of Service](https://www.youtube.com/t/terms) · [Google Privacy Policy](https://policies.google.com/privacy)
+
+**Vimeo (Vimeo.com, Inc.)**
+
+When a Gallery video tile, the Media Gallery widget, or the Video Playlist widget uses a Vimeo URL, visitors’ browsers load an embed iframe from `player.vimeo.com`. The Media Gallery also requests `https://vimeo.com/api/oembed.json` from the site server to read a thumbnail URL, which is cached for seven days. Requests can include the video URL you configured and standard HTTP metadata. No Vimeo API key is stored. [Terms of Service](https://vimeo.com/terms) · [Privacy Policy](https://vimeo.com/privacy)
+
+**WordPress AI Client (core Connectors)**
+
+When an editor clicks **Generate alt text** on an image control, or **Generate CSS ID** in a widget panel, this plugin calls `wp_ai_client_prompt()` if the WordPress AI Client is available. Site admins configure Connectors under **Settings → Connectors**. The request can include a short prompt and, for alt text, the attachment image URL. If the AI Client is not available, alt text returns HTTP 503 and CSS ID falls back to a local slug. Review the terms and privacy policy of the provider you connect in WordPress.
+
+**Social share destinations (user-initiated)**
+
+The Social Share widget only builds share URLs. A visitor click may open Facebook, X/Twitter, LinkedIn, WhatsApp, Telegram, Pinterest, Reddit, or a `mailto:` window. No third-party share SDK is loaded. Review each destination’s terms before enabling that button.
+
+**Playground demo WXR (extrasforelementor.com)**
+
+When a WordPress Playground blueprint (or an administrator calling `POST /wp-json/landtech-extras/v1/playground/seed`) imports demo content, this plugin may request `https://extrasforelementor.com/playground-demo-content.xml` via `wp_remote_get`. The request includes the WXR URL and standard HTTP metadata. No visitor data is sent. If that file is unavailable, the bundled in-plugin seeder creates demo pages locally instead. Documentation host: [extrasforelementor.com](https://extrasforelementor.com/).
+
+**Open-Meteo (open-meteo.com)**
+
+When a page includes the Weather widget, the site server requests forecast data from `https://api.open-meteo.com/v1/forecast` and, for city names, geocoding from `https://geocoding-api.open-meteo.com/v1/search` via `wp_remote_get`. Requests include the configured city name or latitude/longitude, unit preferences, and standard HTTP metadata. No API key is required or stored. Responses are cached for five minutes. Visitors’ browsers call only this site’s REST proxy (`/wp-json/landtech-extras/v1/weather`). [Terms](https://open-meteo.com/en/terms) · [License / attribution](https://open-meteo.com/en/license)
+
+**Mailchimp (Intuit Mailchimp Marketing API) — Newsletter Signup widget**
+
+When you save a **Mailchimp API key** under **Elementor → LandTech Extras → APIs** and a visitor submits the Newsletter Signup widget, the site server posts the subscriber **email address** plus optional first/last name, phone, and GDPR tag to `*.api.mailchimp.com`. The key is stored encrypted and is never printed in page HTML or REST responses. [Terms of Service](https://mailchimp.com/legal/terms/) · [Privacy Policy](https://www.intuit.com/privacy/statement/)
+
+**Mozilla PDF.js sample PDF (optional demo URL)**
+
+The PDF Embed widget can load a PDF you upload to the media library, or a URL you enter. The bundled demo may use Mozilla’s public sample at `https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf`. Visitors’ browsers request that file only when that URL is configured. [PDF.js project](https://mozilla.github.io/pdf.js/)
+
+**User-provided Lottie animation URLs (LottieFiles or other hosts)**
+
+When the Lottie widget is set to load an animation from an **External URL** (or from a JSON file in your media library served from another origin), visitors’ browsers request that JSON from the URL you configure. The Playground demo may load a sample file from **LottieFiles** (`assets*.lottiefiles.com`) when you preview the bundled demo page. No animation URL is transmitted to Land Tech servers. Review your animation host’s terms and privacy policy before publishing.
+
+**Third-party libraries**
+
+This plugin bundles or references third-party scripts. Licenses and upstream sources for every bundled file are noted below. Full provenance details are in the matching `README.txt` files under `assets/lib/`.
+
+**anime.js 4.5.0** (MIT) — `assets/lib/anime/anime.js` / `anime.min.js`
+Source: https://github.com/juliangarnier/anime — License notes: `assets/lib/anime/README.txt`.
+
+**Splitting.js 1.0.6** (MIT) — `assets/lib/splitting/splitting.js` / `splitting.min.js` / `splitting.css`
+Source: https://github.com/shshaw/Splitting — License notes: `assets/lib/splitting/README.txt`.
+
+**GLightbox 3.3.1** (MIT) — `assets/lib/glightbox/js/glightbox.js` / `glightbox.min.js` and CSS under `assets/lib/glightbox/css/`
+Source: https://github.com/biati-digital/glightbox — License notes: `assets/lib/glightbox/README.txt`.
+
+**jquery-circle-progress** (MIT) — https://github.com/kottenator/jquery-circle-progress
+**jquery.appear 0.6.2** (MIT) — https://github.com/morr/jquery.appear/ — `assets/lib/jquery-appear/README.txt`
+**LongShadow jQuery Plugin** (MIT) — https://github.com/dangvanthanh/jquery.longShadow — `assets/lib/jquery-long-shadow/README.txt`
+**HC-Sticky** (MIT) — https://github.com/somewebmedia/hc-sticky — `assets/lib/hc-sticky/README.txt`
+**jquery-visible** (MIT) — http://teamdf.com/jquery-plugins/license/ — `assets/lib/jquery-visible/README.txt`
+**Parallax Background** (MIT) — https://github.com/erensuleymanoglu/parallax-background
+**TableSorter** v2.32.0 (MIT/GPL dual, Mottie fork) — https://github.com/Mottie/tablesorter
+**Isotope v3.0.6** (GPLv3) — `assets/lib/isotope/` standalone modules (WordPress core jQuery via jquery-bridget)
+**Metafizzy / Desandro layout dependencies** (MIT unless noted) — `assets/lib/jquery-bridget/`, `outlayer/`, `ev-emitter/`, `get-size/`, `fizzy-ui-utils/`, `matches-selector/`, `masonry-layout/` (each folder includes `README.txt`)
+**Packery v2.1.2** (GPLv3) — `assets/lib/packery/` standalone modules (WordPress core jQuery via jquery-bridget)
+**Infinite Scroll 4.0.1** (GPLv3) — `assets/lib/infinite-scroll/infinite-scroll.js` (core build; vanilla DOM API via `new InfiniteScroll()`; no jquery-bridget)
+Source: https://infinite-scroll.com — License notes: `assets/lib/infinite-scroll/README.txt`.
+**javascript-detect-element-resize** (MIT) — https://github.com/sdecima/javascript-detect-element-resize
+**tilt.js** (MIT) — https://github.com/gijsroge/tilt.js
+**Schedule-X Calendar 4.6.1** (MIT) — `assets/lib/schedule-x/` with Preact under `assets/lib/preact/` and `@js-temporal/polyfill` as `assets/lib/temporal-polyfill/js-temporal-schedule-x.min.js`
+Source: https://github.com/schedule-x/schedule-x — License notes: `assets/lib/schedule-x/README.txt`.
+**@lottiefiles/lottie-player** (MIT) — `assets/lib/lottie-player/lottie-player.js`
+Source: https://github.com/LottieFiles/lottie-player — License notes: `assets/lib/lottie-player/README.txt`.
+**lottie-web 5.13.0** (MIT) — `assets/lib/lottie-web/lottie.js`
+Source: https://github.com/airbnb/lottie-web — License notes: `assets/lib/lottie-web/README.txt`.
+**WaveSurfer.js 7.9.9** (BSD-3-Clause) — optional Audio Player waveform skin
+Source: https://github.com/kwavesurfer/wavesurfer.js — License notes: `assets/lib/wavesurfer/README.txt`.
+**GMAP3** (GPL-3.0+) — http://gmap3.net
+**Leaflet** v1.9.4 (BSD-2-Clause) — `assets/lib/leaflet/leaflet.js` / `leaflet.css` (OpenStreetMap map provider)
+Source: https://github.com/Leaflet/Leaflet — License notes: `assets/lib/leaflet/README.txt`.
+**Slidebars** (MIT) — http://www.adchsm.com/slidebars/
+
+Date/time formatting in the Calendar widget uses **Moment.js** registered by WordPress core when available.
